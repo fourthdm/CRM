@@ -3,16 +3,66 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-
+import { EmployeeComponent } from './pages/employee/employee.component';
+import { AdminComponent } from './pages/admin/admin.component';
+import { AdminloginComponent } from './common/adminlogin/adminlogin.component';
+import { EmploginComponent } from './common/emplogin/emplogin.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { ToastrModule } from 'ngx-toastr';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { HomeComponent } from './pages/home/home.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { MainlayoutComponent } from './layout/mainlayout/mainlayout.component';
+import { SidebarComponent } from './layout/sidebar/sidebar.component';
+import { HeaderComponent } from './layout/header/header.component';
+import { TeamComponent } from './pages/team/team.component';
+import { TaskComponent } from './pages/task/task.component';
+import { ChatComponent } from './pages/chat/chat.component';
+import { RoleComponent } from './pages/role/role.component';
+import { ReportsComponent } from './pages/reports/reports.component';
+import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    EmployeeComponent,
+    AdminComponent,
+    AdminloginComponent,
+    EmploginComponent,
+    HomeComponent,
+    DashboardComponent,
+    MainlayoutComponent,
+    SidebarComponent,
+    HeaderComponent,
+    TeamComponent,
+    TaskComponent,
+    ChatComponent,
+    RoleComponent,
+    ReportsComponent,
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    AppRoutingModule,
+    FormsModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    ToastrModule.forRoot(
+      {
+        timeOut: 3000,
+        positionClass: 'toast-top-right',
+        preventDuplicates: true,
+        progressBar: true,
+        closeButton: true
+      }
+    ),
+    BrowserAnimationsModule
+
   ],
-  providers: [],
+  providers: [{
+    provide:HTTP_INTERCEPTORS,
+    useClass:AuthInterceptor,
+    multi:true
+  }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

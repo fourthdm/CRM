@@ -1,0 +1,178 @@
+<router-outlet></router-outlet><div class="dashboard-page">
+
+  <div class="page-title">
+
+    <div>
+      <h4>Dashboard Overview</h4>
+
+      <p>
+        Welcome back, {{welcomeName}}!
+        Here's what's happening in your workspace.
+      </p>
+    </div>
+
+    <div>
+      <span class="date-label">
+        <i class="bi bi-calendar3"></i>
+        CRM Workspace
+      </span>
+    </div>
+
+  </div>
+
+
+  <!-- Statistics -->
+
+  <div class="row g-4 mb-4">
+
+    <div
+      class="col-xl-3 col-md-6"
+      *ngFor="let item of statistics">
+
+      <div class="stat-card">
+
+        <div class="stat-content">
+
+          <p>{{item.title}}</p>
+
+          <h3>{{item.value}}</h3>
+
+          <small>Awaiting API integration</small>
+
+        </div>
+
+        <div
+          class="stat-icon"
+          [ngClass]="item.color">
+
+          <i class="bi" [ngClass]="item.icon"></i>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Main Dashboard -->
+
+  <div class="row g-4">
+
+    <div class="col-xl-8">
+
+      <div class="dashboard-card">
+
+        <div class="card-heading">
+
+          <div>
+            <h5>Task Overview</h5>
+            <p>Monitor your team's task performance</p>
+          </div>
+
+          <button class="btn btn-light btn-sm">
+            <i class="bi bi-three-dots"></i>
+          </button>
+
+        </div>
+
+        <div class="empty-state">
+
+          <i class="bi bi-bar-chart-line"></i>
+
+          <h6>Task Analytics</h6>
+
+          <p>
+            Task statistics and performance charts
+            will appear here.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <div class="col-xl-4">
+
+      <div class="dashboard-card">
+
+        <div class="card-heading">
+
+          <div>
+            <h5>Quick Actions</h5>
+            <p>Frequently used features</p>
+          </div>
+
+        </div>
+
+        <div class="quick-actions">
+
+          <a routerLink="/employees">
+            <i class="bi bi-person-plus"></i>
+            <span>View Employees</span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+          </a>
+
+          <a routerLink="/teams">
+            <i class="bi bi-people"></i>
+            <span>Manage Teams</span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+          </a>
+
+          <a routerLink="/tasks">
+            <i class="bi bi-clipboard-check"></i>
+            <span>Manage Tasks</span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+          </a>
+
+          <a routerLink="/chat">
+            <i class="bi bi-chat-dots"></i>
+            <span>Open Live Chat</span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Recent Activity -->
+
+  <div class="dashboard-card mt-4">
+
+    <div class="card-heading">
+
+      <div>
+        <h5>Recent Activities</h5>
+        <p>Latest updates from your CRM workspace</p>
+      </div>
+
+      <button class="btn btn-outline-primary btn-sm">
+        View All
+      </button>
+
+    </div>
+
+    <div class="empty-state">
+
+      <i class="bi bi-inbox"></i>
+
+      <h6>No Recent Activities</h6>
+
+      <p>
+        Recent employee and task activities
+        will be displayed here.
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

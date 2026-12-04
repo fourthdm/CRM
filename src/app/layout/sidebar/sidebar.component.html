@@ -1,0 +1,46 @@
+<div class="sidebar" [class.collapsed]="!isOpen">
+
+    <div class="sidebar-brand">
+
+        <div class="brand-icon">
+            <i class="bi bi-layers"></i>
+        </div>
+
+        <span *ngIf="isOpen">FourthDM CRM</span>
+
+        <button class="mobile-close" (click)="toggleSidebar()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+
+    <div class="sidebar-menu">
+
+        <small *ngIf="isOpen" class="menu-heading">
+            MAIN MENU
+        </small>
+
+        <a *ngFor="let item of menuItems" [hidden]="!item.show" [routerLink]="item.route" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}" class="menu-link">
+
+            <i class="bi" [ngClass]="item.icon"></i>
+
+            <span *ngIf="isOpen">
+                {{item.name}}
+            </span>
+
+        </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+        <i class="bi bi-headset"></i>
+
+        <span *ngIf="isOpen">CRM Support</span>
+
+    </div>
+
+</div>  

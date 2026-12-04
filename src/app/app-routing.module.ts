@@ -1,7 +1,27 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { AdminloginComponent } from './common/adminlogin/adminlogin.component';
+import { HomeComponent } from './pages/home/home.component';
+import { DashboardComponent } from './pages/dashboard/dashboard.component';
+import { AdminComponent } from './pages/admin/admin.component';
+import { EmployeeComponent } from './pages/employee/employee.component';
+import { MainlayoutComponent } from './layout/mainlayout/mainlayout.component';
 
-const routes: Routes = [];
+const routes: Routes =[
+  { path: ' ', redirectTo: 'login', pathMatch: "full" },
+  { path: 'login', component: AdminloginComponent },
+  {
+    path: 'home', component: HomeComponent, children: [
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+      { path: 'dashboard', component: MainlayoutComponent },
+      { path: 'admin', component: AdminComponent, title: 'Admin pages' },
+      { path: 'employee', component: EmployeeComponent },
+    
+      { path: '**', redirectTo: 'dashboard' }
+    ]
+  },
+  { path: '**', redirectTo: 'login' }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

@@ -1,0 +1,96 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
+import { jwtDecode } from 'jwt-decode';
+
+interface LoginResponse {
+  success: boolean;
+  message: string;
+  data: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class RestService {
+
+  apiurl = 'http://localhost:3000';
+
+  constructor(private _http: HttpClient, private _router: Router) { }
+
+
+  // Admin Login
+  AdminLogin(data: any) {
+    return this._http.post<LoginResponse>(
+      `${this.apiurl}/Admin_login`,
+      data
+    );
+  }
+
+  // Employee Login
+  EmployeeLogin(data: any) {
+    return this._http.post<LoginResponse>(
+      `${this.apiurl}/Emplogin`,
+      data
+    );
+  }
+
+  // Save Login Details
+  saveSession(token: string, userType: string) {
+
+    const decoded: any = jwtDecode(token);
+
+    localStorage.setItem('token', token);
+    localStorage.setItem('userType', userType);
+    localStorage.setItem('user', JSON.stringify(decoded));
+
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('token');
+  }
+
+  getUser(): any {
+    const user = localStorage.getItem('user');
+
+    return user ? JSON.parse(user) : null;
+  }
+
+  getUserType(): string | null {
+    return localStorage.getItem('userType');
+  }
+
+  isLoggedIn(): boolean {
+
+    const token = this.getToken();
+
+    if (!token) {
+      return false;
+    }
+
+    try {
+
+      const decoded: any = jwtDecode(token);
+
+      if (!decoded.exp || decoded.exp * 1000 <= Date.now()) {
+        this.logout();
+        return false;
+      }
+
+      return true;
+
+    } catch {
+      return false;
+    }
+  }
+
+  logout() {
+
+    localStorage.removeItem('token');
+    localStorage.removeItem('userType');
+    localStorage.removeItem('user');
+
+    this._router.navigate(['/login']);
+
+  }
+}
