@@ -1,1 +1,56 @@
-<p>team works!</p>
+<div class="container">
+
+    <br><br>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Id </b> </th>
+                        <th scope="col"> <b>Team Name </b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of AllTeams , let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.team_id }}</td>
+                        <td>{{e.TeamName}}</td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-end">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            ADD New Team <i class="fa-solid fa-user-plus"></i>
+        </button>
+    </div>
+
+    <!-- Modal For Add Admin -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Team </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="Teamform" (ngSubmit)="AddTeams()">
+                        <div class="col-md-12">
+                            <label for="TeamName">Team Name:</label>
+                            <input type="text" name="TeamName" class="form-control" id="TeamName"
+                                formControlName="TeamName" value="" placeholder="Enter Team name" required>
+                        </div>
+                        <br>
+                        <button type="submit" class="btn btn-success">Add Team</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

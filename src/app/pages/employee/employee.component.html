@@ -1,6 +1,90 @@
-<div class="dashboard-card">
-  <h4>Employee Management</h4>
-  <p class="text-muted">
-    Employee records and management will be displayed here.
-  </p>
+<div class="container">
+
+    <br><br>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Employee Code </b> </th>
+                        <th scope="col"> <b>Employee Name </b> </th>
+                        <th scope="col"> <b>Employee Email</b> </th>
+                        <th scope="col"> <b>Roles</b> </th>
+                        <th scope="col"> <b>Teams</b> </th>
+                        <th scope="col"> <b>Status</b> </th>
+                        <th scope="col"> <b>Added_Date</b> </th>
+                        <th scope="col"> <b>Updated_Date</b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of employees , let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.emp_code}}</td>
+                        <td>{{e.emp_name}}</td>
+                        <td>{{e.emp_email}}</td>
+                        <td>{{e.roles}}</td>
+                        <td>{{e.teams}}</td>
+                        <td>{{e.status}}</td>
+                        <td>{{e.added_date | date}}</td>
+                        <td>{{e.updated_date | date}}</td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-end">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            ADD New Employee <i class="fa-solid fa-user-plus"></i>
+        </button>
+    </div>
+
+    <!-- Modal For ADD Admin -->
+    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Employee </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="employeeForm" (ngSubmit)="Newemplyeeadd()">
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <label for="emp_name">Employee Name:</label>
+                                <input type="text" name="emp_name" class="form-control" id="emp_name"
+                                    formControlName="emp_name" value="" placeholder="Enter Employee name" required>
+                            </div>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="emp_email">Employee Email:</label>
+                                <input type="text" name="emp_email" class="form-control" id="emp_email"
+                                    formControlName="emp_email" value="" placeholder="Enter Emp Email " required>
+                            </div>
+                            <br> <br>
+                            <div class="col-md-6">
+                                <label for="status">Status:</label> <br>
+                                <select formControlName="status" id="status" required style="width: 100%;">
+                                    <option value="Active">Active</option>
+                                    <option value="Deactive">Deactive</option>
+                                </select>
+                            </div>
+                            <br>
+                            <br>
+                        </div>
+
+                        <br>
+                        <button type="submit" class="btn btn-success">Add Employee</button>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>

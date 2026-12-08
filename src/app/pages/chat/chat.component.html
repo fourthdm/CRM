@@ -1,1 +1,64 @@
-<p>chat works!</p>
+<div class="container">
+<br><br>
+    <!-- CONTACT LIST -->
+
+    <div class="contact-section">
+
+        <h6>Start New Conversation</h6>
+
+        <div class="contact-item" *ngFor="let user of users" (click)="startPrivateChat(user)">
+
+            <div class="chat-avatar">
+                {{ user.name.charAt(0).toUpperCase() }}
+            </div>
+
+            <div class="contact-info">
+
+                <strong>{{ user.name }}</strong>
+
+                <small>
+                    {{ user.role }}
+                </small>
+
+            </div>
+
+            <i class="bi bi-chat-dots"></i>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="group-form" *ngIf="showGroupForm">
+
+        <h5>Create Group</h5>
+
+        <input type="text" class="form-control mb-3" placeholder="Enter Group Name" [(ngModel)]="groupName">
+
+        <h6>Select Members</h6>
+
+        <div class="group-member-list">
+
+            <label class="group-member" *ngFor="let user of users">
+
+                <input type="checkbox" [checked]="selectedMemberKeys.includes(user.user_key)"
+                    (change)="toggleGroupMember(user.user_key)">
+
+                <span>{{ user.name }}</span>
+
+                <small>{{ user.role }}</small>
+
+            </label>
+
+        </div>
+
+        <button class="btn btn-primary mt-3" (click)="createGroup()">
+
+            Create Group
+
+        </button>
+
+    </div>
+
+</div>

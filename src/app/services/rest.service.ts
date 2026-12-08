@@ -1,7 +1,9 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { jwtDecode } from 'jwt-decode';
+import { StateService } from './state.service';
+import { Socket } from 'socket.io-client';
 
 interface LoginResponse {
   success: boolean;
@@ -16,8 +18,30 @@ export class RestService {
 
   apiurl = 'http://localhost:3000';
 
-  constructor(private _http: HttpClient, private _router: Router) { }
+  private socket!: Socket;
 
+
+  constructor(private _http: HttpClient, private _router: Router, private _state: StateService) { }
+
+  Addemployeebyteam(data: any) {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.post(this.apiurl + '/AddEmp', data, { headers: headers });
+  }
+
+  InformationbyteamName() {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.get(this.apiurl + '/Allempinformationofteam', { headers: headers });
+  }
+
+  AddTeams(data: any) {
+    return this._http.post(this.apiurl + '/AddTeam', data);
+  }
+
+  AllTeams() {
+    return this._http.get(this.apiurl + '/Allteam');
+  }
 
   // Admin Login
   AdminLogin(data: any) {
@@ -37,9 +61,7 @@ export class RestService {
 
   // Save Login Details
   saveSession(token: string, userType: string) {
-
     const decoded: any = jwtDecode(token);
-
     localStorage.setItem('token', token);
     localStorage.setItem('userType', userType);
     localStorage.setItem('user', JSON.stringify(decoded));
@@ -52,7 +74,6 @@ export class RestService {
 
   getUser(): any {
     const user = localStorage.getItem('user');
-
     return user ? JSON.parse(user) : null;
   }
 
@@ -61,36 +82,29 @@ export class RestService {
   }
 
   isLoggedIn(): boolean {
-
     const token = this.getToken();
-
     if (!token) {
       return false;
     }
-
     try {
-
       const decoded: any = jwtDecode(token);
-
       if (!decoded.exp || decoded.exp * 1000 <= Date.now()) {
         this.logout();
         return false;
       }
-
       return true;
-
     } catch {
       return false;
     }
   }
 
   logout() {
-
     localStorage.removeItem('token');
     localStorage.removeItem('userType');
     localStorage.removeItem('user');
-
     this._router.navigate(['/login']);
-
   }
+
+
+
 }

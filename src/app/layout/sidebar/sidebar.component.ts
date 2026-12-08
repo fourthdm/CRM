@@ -43,7 +43,7 @@ export class SidebarComponent {
       {
         name: 'Team Management',
         icon: 'bi-diagram-3',
-        route: '/home/teams',
+        route: '/home/team',
         show: true
       },
 

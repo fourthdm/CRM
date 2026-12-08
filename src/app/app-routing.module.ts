@@ -6,8 +6,10 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 import { AdminComponent } from './pages/admin/admin.component';
 import { EmployeeComponent } from './pages/employee/employee.component';
 import { MainlayoutComponent } from './layout/mainlayout/mainlayout.component';
+import { TeamComponent } from './pages/team/team.component';
+import { ChatComponent } from './pages/chat/chat.component';
 
-const routes: Routes =[
+const routes: Routes = [
   { path: ' ', redirectTo: 'login', pathMatch: "full" },
   { path: 'login', component: AdminloginComponent },
   {
@@ -16,7 +18,9 @@ const routes: Routes =[
       { path: 'dashboard', component: MainlayoutComponent },
       { path: 'admin', component: AdminComponent, title: 'Admin pages' },
       { path: 'employee', component: EmployeeComponent },
-    
+      { path: 'team', component: TeamComponent },
+      { path: 'chat', component: ChatComponent },
+
       { path: '**', redirectTo: 'dashboard' }
     ]
   },
