@@ -170,36 +170,31 @@
 
 
 
-<div class="image-preview-area" *ngIf="imagePreview">
+            <div class="image-preview-area" *ngIf="imagePreview">
 
-  <div class="preview-content">
+                <div class="preview-content">
 
-    <img
-      [src]="imagePreview"
-      alt="Selected Image Preview">
+                    <img [src]="imagePreview" alt="Selected Image Preview">
 
-    <div class="preview-info">
+                    <div class="preview-info">
 
-      <strong>{{selectedImage?.name}}</strong>
+                        <strong>{{selectedImage?.name}}</strong>
 
-      <small>
-        {{selectedImage?.size! / 1024 | number:'1.0-0'}} KB
-      </small>
+                        <small>
+                            {{selectedImage?.size! / 1024 | number:'1.0-0'}} KB
+                        </small>
 
-    </div>
+                    </div>
 
-    <button
-      type="button"
-      class="remove-image"
-      (click)="clearSelectedImage()">
+                    <button type="button" class="remove-image" (click)="clearSelectedImage()">
 
-      <i class="bi bi-x-lg"></i>
+                        <i class="bi bi-x-lg"></i>
 
-    </button>
+                    </button>
 
-  </div>
+                </div>
 
-</div>
+            </div>
 
 
             <div class="message-input-area">
@@ -209,12 +204,7 @@
 
                     <i class="bi bi-paperclip"></i>
 
-                  <input
-    #imageInput
-    type="file"
-    accept="image/*"
-    hidden
-    (change)="onImageSelected($event)">
+                    <input #imageInput type="file" accept="image/*" hidden (change)="onImageSelected($event)">
 
                 </label>
 
