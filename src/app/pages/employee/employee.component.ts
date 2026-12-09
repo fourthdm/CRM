@@ -17,6 +17,8 @@ export class EmployeeComponent implements OnInit {
       emp_code: new FormControl('', [Validators.required]),
       emp_name: new FormControl('', [Validators.required]),
       emp_email: new FormControl('', [Validators.required]),
+      designation: new FormControl('', [Validators.required]),
+      address: new FormControl('', [Validators.required]),
       status: new FormControl('', [Validators.required]),
       userlevel_id: this.fb.array([], [Validators.required]),
     });

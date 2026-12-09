@@ -12,7 +12,7 @@ export class SocketService {
 
   private socket!: Socket;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   getToken(): string {
     return localStorage.getItem('token') || '';
@@ -147,4 +147,56 @@ export class SocketService {
   disconnectSocket(): void {
     this.socket?.disconnect();
   }
+
+  uploadImage(
+  conversationId: number,
+  file: File,
+  caption: string
+): Observable<any> {
+
+  const formData = new FormData();
+
+  formData.append(
+    'conversation_id',
+    conversationId.toString()
+  );
+
+  formData.append('file', file);
+
+  formData.append('message', caption);
+
+  return this.http.post(
+    `${this.API}/upload`,
+    formData,
+    {
+      headers: {
+        'x-access-token': this.getToken()
+      }
+    }
+  );
+
+}
+
+  // uploadImage(
+  //   conversationId: number,
+  //   file: File,
+  //   caption: string
+  // ): Observable<any> {
+
+  //   const formData = new FormData();
+
+  //   formData.append('conversation_id', conversationId.toString());
+  //   formData.append('file', file);
+  //   formData.append('message', caption);
+
+  //   return this.http.post(
+  //     `${this.API}/upload`,
+  //     formData,
+  //     {
+  //       headers: this.getHeaders()
+  //     }
+  //   );
+
+  // }
+
 }

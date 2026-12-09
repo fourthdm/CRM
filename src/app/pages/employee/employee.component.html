@@ -10,8 +10,9 @@
                         <th scope="col"> <b>Employee Code </b> </th>
                         <th scope="col"> <b>Employee Name </b> </th>
                         <th scope="col"> <b>Employee Email</b> </th>
-                        <th scope="col"> <b>Roles</b> </th>
-                        <th scope="col"> <b>Teams</b> </th>
+                        <th scope="col"> <b>Employee Address</b> </th>
+                        <th scope="col"> <b>Role</b> </th>
+                        <th scope="col"> <b>Team</b> </th>
                         <th scope="col"> <b>Status</b> </th>
                         <th scope="col"> <b>Added_Date</b> </th>
                         <th scope="col"> <b>Updated_Date</b> </th>
@@ -23,7 +24,8 @@
                         <td>{{e.emp_code}}</td>
                         <td>{{e.emp_name}}</td>
                         <td>{{e.emp_email}}</td>
-                        <td>{{e.roles}}</td>
+                        <td>{{e.address}}</td>
+                        <td>{{e.designation}}</td>
                         <td>{{e.teams}}</td>
                         <td>{{e.status}}</td>
                         <td>{{e.added_date | date}}</td>
@@ -65,6 +67,26 @@
                                 <label for="emp_email">Employee Email:</label>
                                 <input type="text" name="emp_email" class="form-control" id="emp_email"
                                     formControlName="emp_email" value="" placeholder="Enter Emp Email " required>
+                            </div>
+                            <br> <br>
+
+                            <div class="col-md-6">
+                                <label for="designation">Designation:</label> <br>
+                                <select formControlName="designation" id="designation" required style="width: 100%;">
+                                    <option value="Manager">Manager</option>
+                                    <option value="Team Lead">Team Lead</option>
+                                    <option value="HR">HR</option>
+                                    <option value="Full-Stack-Developer">Full-Stack-Developer</option>
+                                    <option value="Designer">Designer</option>
+                                    <option value="Developer">Developer</option>
+                                </select>
+                            </div>
+                            <br>
+                            <br> 
+                             <div class="col-md-6">
+                                <label for="address">Address:</label>
+                                <input type="text" name="address" class="form-control" id="address"
+                                    formControlName="address" value="" placeholder="Enter address" required>
                             </div>
                             <br> <br>
                             <div class="col-md-6">

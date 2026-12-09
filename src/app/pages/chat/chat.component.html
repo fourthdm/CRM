@@ -1,63 +1,272 @@
-<div class="container">
-<br><br>
-    <!-- CONTACT LIST -->
+<div class="chat-container">
 
-    <div class="contact-section">
+    <!-- LEFT SIDEBAR -->
+    <div class="chat-sidebar">
 
-        <h6>Start New Conversation</h6>
+        <div class="sidebar-header">
+            <h5>Messages</h5>
 
-        <div class="contact-item" *ngFor="let user of users" (click)="startPrivateChat(user)">
+            <button class="btn btn-primary btn-sm" (click)="showGroupForm = !showGroupForm">
+                <i class="bi bi-people"></i> New Group
+            </button>
+        </div>
 
-            <div class="chat-avatar">
-                {{ user.name.charAt(0).toUpperCase() }}
+        <!-- GROUP CREATION -->
+        <div *ngIf="showGroupForm" class="p-3">
+
+            <input type="text" class="form-control mb-2" placeholder="Group Name" [(ngModel)]="groupName">
+
+            <div *ngFor="let user of users">
+                <label class="d-block mb-2">
+                    <input type="checkbox" [checked]="selectedMemberKeys.includes(user.user_key)"
+                        (change)="toggleGroupMember(user.user_key)">
+                    {{user.name}} ({{user.role}})
+                </label>
             </div>
 
-            <div class="contact-info">
+            <button class="btn btn-primary btn-sm" (click)="createGroup()">
+                Create Group
+            </button>
 
-                <strong>{{ user.name }}</strong>
+        </div>
 
-                <small>
-                    {{ user.role }}
-                </small>
+        <!-- CONTACT LIST -->
+        <div class="contact-heading">
+            Start New Conversation
+        </div>
+
+        <div class="contact-list">
+
+            <div class="contact-item" *ngFor="let user of users" (click)="startPrivateChat(user)">
+
+                <div class="avatar">
+                    {{user.name.charAt(0).toUpperCase()}}
+                </div>
+
+                <div class="contact-info">
+                    <strong>{{user.name}}</strong>
+                    <small>{{user.role}}</small>
+                </div>
+
+                <i class="bi bi-chat-dots"></i>
 
             </div>
 
-            <i class="bi bi-chat-dots"></i>
+        </div>
+
+        <!-- EXISTING CONVERSATIONS -->
+        <div class="contact-heading">
+            Recent Conversations
+        </div>
+
+        <div class="contact-list">
+
+            <div class="contact-item" *ngFor="let chat of conversations"
+                [class.selected]="selectedConversation?.conversation_id === chat.conversation_id"
+                (click)="openConversation(chat)">
+
+                <div class="avatar">
+                    {{chat.conversation_name?.charAt(0)?.toUpperCase() || 'G'}}
+                </div>
+
+                <div class="contact-info">
+                    <strong>{{chat.conversation_name}}</strong>
+
+                    <small>
+                        {{chat.last_message || 'Start conversation'}}
+                    </small>
+                </div>
+
+                <span class="unread-count" *ngIf="chat.unread_count > 0">
+                    {{chat.unread_count}}
+                </span>
+
+            </div>
 
         </div>
 
     </div>
 
 
+    <!-- RIGHT CHAT WINDOW -->
+    <div class="chat-main">
 
-    <div class="group-form" *ngIf="showGroupForm">
+        <!-- WHEN CHAT IS SELECTED -->
+        <ng-container *ngIf="selectedConversation; else noChat">
 
-        <h5>Create Group</h5>
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
 
-        <input type="text" class="form-control mb-3" placeholder="Enter Group Name" [(ngModel)]="groupName">
+                <div class="avatar">
+                    {{selectedConversation.conversation_name?.charAt(0)?.toUpperCase() || 'G'}}
+                </div>
 
-        <h6>Select Members</h6>
+                <div>
+                    <h6>{{selectedConversation.conversation_name}}</h6>
 
-        <div class="group-member-list">
+                    <small>
+                        {{selectedConversation.conversation_type === 'group'
+                        ? members.length + ' Members'
+                        : 'Private Conversation'}}
+                    </small>
+                </div>
 
-            <label class="group-member" *ngFor="let user of users">
+            </div>
 
-                <input type="checkbox" [checked]="selectedMemberKeys.includes(user.user_key)"
-                    (change)="toggleGroupMember(user.user_key)">
 
-                <span>{{ user.name }}</span>
+            <!-- MESSAGE AREA -->
+            <div class="message-area" #messageContainer>
 
-                <small>{{ user.role }}</small>
+                <div class="empty-message" *ngIf="messages.length === 0">
 
-            </label>
+                    <i class="bi bi-chat-square-text"></i>
 
-        </div>
+                    <h6>No messages yet</h6>
 
-        <button class="btn btn-primary mt-3" (click)="createGroup()">
+                    <p>Send your first message to start the conversation.</p>
 
-            Create Group
+                </div>
 
-        </button>
+
+                <div *ngFor="let msg of messages" class="message-row" [class.my-message]="isMyMessage(msg)">
+                    <div class="avatar">
+                        {{msg.emp_name.charAt(0).toUpperCase()}}
+                    </div>
+                    <div class="message-bubble">
+                        <small>
+                            {{msg.emp_name}}
+                        </small>
+
+
+                        <!-- TEXT MESSAGE -->
+                        <p *ngIf="msg.message">
+                            {{msg.message}}
+                        </p>
+
+                        <!-- IMAGE MESSAGE -->
+                        <a *ngIf="msg.message_type === 'image' && msg.file" [href]="msg.file" target="_blank">
+
+                            <img [src]="msg.file" class="chat-shared-image" alt="Shared image" loading="lazy">
+
+                        </a>
+
+                        <span class="message-time">
+                            {{msg.timestamp | date:'shortTime'}}
+                        </span>
+
+                        <p>{{msg.designation}}</p>
+
+                        <!-- <span class="message-time">
+                            {{msg.timestamp | date:'shortTime'}}
+                        </span> -->
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- MESSAGE INPUT -->
+
+
+
+<div class="image-preview-area" *ngIf="imagePreview">
+
+  <div class="preview-content">
+
+    <img
+      [src]="imagePreview"
+      alt="Selected Image Preview">
+
+    <div class="preview-info">
+
+      <strong>{{selectedImage?.name}}</strong>
+
+      <small>
+        {{selectedImage?.size! / 1024 | number:'1.0-0'}} KB
+      </small>
+
+    </div>
+
+    <button
+      type="button"
+      class="remove-image"
+      (click)="clearSelectedImage()">
+
+      <i class="bi bi-x-lg"></i>
+
+    </button>
+
+  </div>
+
+</div>
+
+
+            <div class="message-input-area">
+
+                <!-- IMAGE UPLOAD BUTTON -->
+                <label class="attachment-btn" title="Attach Image">
+
+                    <i class="bi bi-paperclip"></i>
+
+                  <input
+    #imageInput
+    type="file"
+    accept="image/*"
+    hidden
+    (change)="onImageSelected($event)">
+
+                </label>
+
+                <!-- MESSAGE INPUT -->
+                <input type="text" class="form-control" placeholder="Type your message..." [(ngModel)]="message"
+                    (keydown.enter)="imagePreview ? sendImage() : sendMessage()" [disabled]="imageUploading">
+
+                <!-- SEND IMAGE OR TEXT -->
+                <button class="send-btn" (click)="imagePreview ? sendImage() : sendMessage()"
+                    [disabled]="imageUploading || (!message.trim() && !imagePreview)">
+
+                    <i class="bi" [ngClass]="imageUploading ? 'bi-hourglass-split' : 'bi-send-fill'">
+                    </i>
+
+                </button>
+
+            </div>
+
+
+            <!-- <div class="message-input-area">
+
+                <input type="text" class="form-control" placeholder="Type your message..." [(ngModel)]="message"
+                    (keydown.enter)="sendMessage()">
+
+                <button class="send-btn" (click)="sendMessage()" [disabled]="!message.trim()">
+
+                    <i class="bi bi-send-fill"></i>
+
+                </button>
+
+            </div> -->
+
+        </ng-container>
+
+
+        <!-- WHEN NO CHAT IS SELECTED -->
+        <ng-template #noChat>
+
+            <div class="no-chat-selected">
+
+                <i class="bi bi-chat-dots"></i>
+
+                <h4>Welcome to FourthDM Chat</h4>
+
+                <p>
+                    Select an employee from the left side
+                    to start a conversation.
+                </p>
+
+            </div>
+
+        </ng-template>
 
     </div>
 
