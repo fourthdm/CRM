@@ -34,6 +34,18 @@ export class RestService {
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/Allempinformationofteam', { headers: headers });
   }
+  
+  EmployeeTask() {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.get(this.apiurl + '/EmployeeTasks', { headers: headers });
+  }
+
+  UpdateTAsk(data:any){
+    this._state.CheckToken();
+    const headers = new HttpHeaders({'x-access-token':this._state.token});
+    return this._http.put(this.apiurl + '/UpdateEmployeeTaskStatus/' + data.Task_id,data);
+  }
 
   AddTeams(data: any) {
     return this._http.post(this.apiurl + '/AddTeam', data);
@@ -41,6 +53,30 @@ export class RestService {
 
   AllTeams() {
     return this._http.get(this.apiurl + '/Allteam');
+  }
+
+  Totalteam() {
+    return this._http.get(this.apiurl + '/TotalTeam');
+  }
+
+  TotalEmployee() {
+    return this._http.get(this.apiurl + '/TotalEmployee')
+  }
+
+  TotalCompleteTask() {
+    return this._http.get(this.apiurl + '/AllCompletedTask');
+  }
+
+  TotalActiveTask(){
+    return this._http.get(this.apiurl + '/AllActiveTask');
+  }
+
+  AddTask(formdata: FormData) {
+    return this._http.post(this.apiurl + '/AddTask', formdata);
+  }
+
+  AllTasks() {
+    return this._http.get(this.apiurl + '/AllTask');
   }
 
   // Admin Login

@@ -8,6 +8,8 @@ import { EmployeeComponent } from './pages/employee/employee.component';
 import { MainlayoutComponent } from './layout/mainlayout/mainlayout.component';
 import { TeamComponent } from './pages/team/team.component';
 import { ChatComponent } from './pages/chat/chat.component';
+import { TaskComponent } from './pages/task/task.component';
+import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 
 const routes: Routes = [
   { path: ' ', redirectTo: 'login', pathMatch: "full" },
@@ -19,7 +21,9 @@ const routes: Routes = [
       { path: 'admin', component: AdminComponent, title: 'Admin pages' },
       { path: 'employee', component: EmployeeComponent },
       { path: 'team', component: TeamComponent },
+      { path: 'tasks', component: TaskComponent },
       { path: 'chat', component: ChatComponent },
+      { path: 'EmployeeTask', component: EmployeetaskComponent },
 
       { path: '**', redirectTo: 'dashboard' }
     ]

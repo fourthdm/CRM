@@ -149,33 +149,65 @@ export class SocketService {
   }
 
   uploadImage(
-  conversationId: number,
-  file: File,
-  caption: string
-): Observable<any> {
+    conversationId: number,
+    files: File[],
+    caption: string
+  ): Observable<any> {
 
-  const formData = new FormData();
+    const formData = new FormData();
 
-  formData.append(
-    'conversation_id',
-    conversationId.toString()
-  );
+    formData.append(
+      'conversation_id',
+      conversationId.toString()
+    );
 
-  formData.append('file', file);
+    formData.append('message', caption || '');
 
-  formData.append('message', caption);
+    files.forEach(file => {
+      formData.append('file', file);
+    });
 
-  return this.http.post(
-    `${this.API}/upload`,
-    formData,
-    {
-      headers: {
-        'x-access-token': this.getToken()
+    return this.http.post<any>(
+      `${this.API}/upload`,
+      formData,
+      {
+        headers: {
+          'x-access-token': this.getToken()
+        }
       }
-    }
-  );
+    );
+  }
 
-}
+  // uploadImage(
+  //   conversationId: number,
+  //   file: File,
+  //   caption: string
+  // ): Observable<any> {
+
+
+
+  //   const formData = new FormData();
+
+  //   formData.append(
+  //     'conversation_id',
+  //     conversationId.toString()
+  //   );
+
+  //   formData.append('file', file);
+
+  //   formData.append('message', caption);
+
+  //   return this.http.post(
+  //     `${this.API}/upload`,
+  //     formData,
+  //     {
+  //       headers: {
+  //         'x-access-token': this.getToken()
+  //       }
+  //     }
+  //   );
+
+  // }
 
   // uploadImage(
   //   conversationId: number,

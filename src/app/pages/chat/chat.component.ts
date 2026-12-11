@@ -119,55 +119,55 @@ export class ChatComponent implements OnInit {
 
   }
 
-openConversation(conversation: any): void {
+  openConversation(conversation: any): void {
 
-  if (!conversation || !conversation.conversation_id) {
-    console.error('Invalid conversation:', conversation);
-    return;
-  }
+    if (!conversation || !conversation.conversation_id) {
+      console.error('Invalid conversation:', conversation);
+      return;
+    }
 
-  this.selectedConversation = conversation;
+    this.selectedConversation = conversation;
 
-  this.messages = [];
-  this.members = [];
+    this.messages = [];
+    this.members = [];
 
-  const conversationId =
-    Number(conversation.conversation_id);
+    const conversationId =
+      Number(conversation.conversation_id);
 
-  this.chatService.joinConversation(conversationId);
+    this.chatService.joinConversation(conversationId);
 
-  this.chatService.getMessages(conversationId).subscribe({
+    this.chatService.getMessages(conversationId).subscribe({
 
-    next: (res) => {
+      next: (res) => {
 
-      if (res.success) {
-        this.messages = res.data || [];
+        if (res.success) {
+          this.messages = res.data || [];
+        }
+
+        this.shouldScroll = true;
+        this.chatService.markRead(conversationId);
+
+      },
+
+      error: (err) => {
+        console.error('Message loading error:', err);
       }
 
-      this.shouldScroll = true;
-      this.chatService.markRead(conversationId);
+    });
 
-    },
+    this.chatService.getMembers(conversationId).subscribe({
 
-    error: (err) => {
-      console.error('Message loading error:', err);
-    }
+      next: (res) => {
+        this.members = res.data || [];
+      },
 
-  });
+      error: (err) => {
+        console.error('Members loading error:', err);
+      }
 
-  this.chatService.getMembers(conversationId).subscribe({
+    });
 
-    next: (res) => {
-      this.members = res.data || [];
-    },
-
-    error: (err) => {
-      console.error('Members loading error:', err);
-    }
-
-  });
-
-}
+  }
 
   // openConversation(conversation: any): void {
 
@@ -204,69 +204,69 @@ openConversation(conversation: any): void {
   // }
 
 
-startPrivateChat(user: any): void {
+  startPrivateChat(user: any): void {
 
-  if (!user || !user.user_key) {
-    console.error('Invalid selected user:', user);
-    return;
-  }
-
-  this.chatService.createPrivateChat(
-    user.user_key
-  ).subscribe({
-
-    next: (res) => {
-
-      if (!res.success || !res.conversation_id) {
-        alert('Unable to create conversation.');
-        return;
-      }
-
-      const conversationId = Number(res.conversation_id);
-
-      this.chatService.joinConversation(conversationId);
-
-      this.chatService.getConversations().subscribe({
-
-        next: (result) => {
-
-          if (result.success) {
-
-            this.conversations = result.data || [];
-
-            const conversation = this.conversations.find(
-              (c: any) =>
-                Number(c.conversation_id) === conversationId
-            );
-
-            if (conversation) {
-              this.openConversation(conversation);
-            } else {
-              console.error(
-                'Conversation not found:',
-                conversationId,
-                result.data
-              );
-            }
-
-          }
-
-        },
-
-        error: (err) => console.error(err)
-
-      });
-
-    },
-
-    error: (err) => {
-      console.error(err);
-      alert(err.error?.message || 'Unable to start conversation');
+    if (!user || !user.user_key) {
+      console.error('Invalid selected user:', user);
+      return;
     }
 
-  });
+    this.chatService.createPrivateChat(
+      user.user_key
+    ).subscribe({
 
-}
+      next: (res) => {
+
+        if (!res.success || !res.conversation_id) {
+          alert('Unable to create conversation.');
+          return;
+        }
+
+        const conversationId = Number(res.conversation_id);
+
+        this.chatService.joinConversation(conversationId);
+
+        this.chatService.getConversations().subscribe({
+
+          next: (result) => {
+
+            if (result.success) {
+
+              this.conversations = result.data || [];
+
+              const conversation = this.conversations.find(
+                (c: any) =>
+                  Number(c.conversation_id) === conversationId
+              );
+
+              if (conversation) {
+                this.openConversation(conversation);
+              } else {
+                console.error(
+                  'Conversation not found:',
+                  conversationId,
+                  result.data
+                );
+              }
+
+            }
+
+          },
+
+          error: (err) => console.error(err)
+
+        });
+
+      },
+
+      error: (err) => {
+        console.error(err);
+        alert(err.error?.message || 'Unable to start conversation');
+      }
+
+    });
+
+  }
 
 
   // startPrivateChat(user: any): void {
@@ -399,116 +399,189 @@ startPrivateChat(user: any): void {
     }
   }
 
-ngOnDestroy(): void {
+  ngOnDestroy(): void {
 
-  this.subscriptions.unsubscribe();
-  this.clearSelectedImage();
+    this.subscriptions.unsubscribe();
+    this.clearSelectedImage();
 
-}
-
-
-
-onImageSelected(event: Event): void {
-
-  const input = event.target as HTMLInputElement;
-
-  if (!input.files || input.files.length === 0) {
-    console.log('No image selected');
-    return;
   }
 
-  const file = input.files[0];
-
-  console.log('Selected image:', file);
-  console.log('Image type:', file.type);
-  console.log('Image size:', file.size);
-
-  // Validate image
-  if (!file.type.startsWith('image/')) {
-    alert('Please select a valid image.');
-    input.value = '';
-    return;
-  }
-
-  if (file.size > 5 * 1024 * 1024) {
-    alert('Image size must be less than 5 MB.');
-    input.value = '';
-    return;
-  }
-
-  // Remove previous preview
-  if (this.imagePreview) {
-    URL.revokeObjectURL(this.imagePreview);
-  }
-
-  this.selectedImage = file;
-
-  // Generate preview URL
-  this.imagePreview = URL.createObjectURL(file);
-
-  console.log('Image preview URL:', this.imagePreview);
-
-}
 
 
-sendImage(): void {
+  selectedImages: File[] = [];
+  imagePreviews: string[] = [];
 
-  // Check conversation first
-  if (!this.selectedConversation ||
-      !this.selectedConversation.conversation_id) {
+  onImagesSelected(event: Event): void {
 
-    alert('Please select an employee and open a conversation first.');
-    return;
-  }
+    const input = event.target as HTMLInputElement;
 
-  if (!this.selectedImage) {
-    alert('Please select an image.');
-    return;
-  }
-
-  if (this.imageUploading) {
-    return;
-  }
-
-  const conversationId =
-    Number(this.selectedConversation.conversation_id);
-
-  this.imageUploading = true;
-
-  this.chatService.uploadImage(
-    conversationId,
-    this.selectedImage,
-    this.message.trim()
-  ).subscribe({
-
-    next: (res) => {
-
-      this.imageUploading = false;
-
-      if (res.success) {
-
-        this.clearSelectedImage();
-        this.message = '';
-
-        console.log('Image sent successfully', res.data);
-
-      }
-
-    },
-
-    error: (err) => {
-
-      this.imageUploading = false;
-
-      console.error('Image upload error:', err);
-
-      alert(err.error?.message || 'Image upload failed');
-
+    if (!input.files || input.files.length === 0) {
+      return;
     }
 
-  });
+    const files = Array.from(input.files);
 
-}
+    if (files.length > 10) {
+      alert('Maximum 10 images allowed.');
+      input.value = '';
+      return;
+    }
+
+    this.selectedImages = [];
+    this.imagePreviews = [];
+
+    files.forEach((file) => {
+
+      if (!file.type.startsWith('image/')) {
+        alert('Please select image files only.');
+        return;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        alert(file.name + ' exceeds 10 MB.');
+        return;
+      }
+
+      this.selectedImages.push(file);
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        this.imagePreviews.push(reader.result as string);
+      };
+
+      reader.onerror = () => {
+        console.error('Unable to preview:', file.name);
+      };
+
+      reader.readAsDataURL(file);
+
+    });
+
+    console.log('Selected images:', this.selectedImages);
+
+    input.value = '';
+  }
+
+  clearSelectedImages(): void {
+
+    this.imagePreviews.forEach(url => URL.revokeObjectURL(url));
+
+    this.selectedImages = [];
+    this.imagePreviews = [];
+  }
+
+  removeSelectedImage(index: number): void {
+
+    URL.revokeObjectURL(this.imagePreviews[index]);
+
+    this.selectedImages.splice(index, 1);
+    this.imagePreviews.splice(index, 1);
+  }
+
+
+
+  onImageSelected(event: Event): void {
+
+    const input = event.target as HTMLInputElement;
+
+    if (!input.files || input.files.length === 0) {
+      console.log('No image selected');
+      return;
+    }
+
+    const file = input.files[0];
+
+    console.log('Selected image:', file);
+    console.log('Image type:', file.type);
+    console.log('Image size:', file.size);
+
+    // Validate image
+    if (!file.type.startsWith('image/')) {
+      alert('Please select a valid image.');
+      input.value = '';
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Image size must be less than 5 MB.');
+      input.value = '';
+      return;
+    }
+
+    // Remove previous preview
+    if (this.imagePreview) {
+      URL.revokeObjectURL(this.imagePreview);
+    }
+
+    this.selectedImage = file;
+
+    // Generate preview URL
+    this.imagePreview = URL.createObjectURL(file);
+
+    console.log('Image preview URL:', this.imagePreview);
+
+  }
+
+
+  // sendImage(): void {
+
+  //   // Check conversation first
+  //   if (!this.selectedConversation ||
+  //     !this.selectedConversation.conversation_id) {
+
+  //     alert('Please select an employee and open a conversation first.');
+  //     return;
+  //   }
+
+  //   if (!this.selectedImage) {
+  //     alert('Please select an image.');
+  //     return;
+  //   }
+
+  //   if (this.imageUploading) {
+  //     return;
+  //   }
+
+  //   const conversationId =
+  //     Number(this.selectedConversation.conversation_id);
+
+  //   this.imageUploading = true;
+
+  //   this.chatService.uploadImage(
+  //     conversationId,
+  //     this.selectedImage,
+  //     this.message.trim()
+  //   ).subscribe({
+
+  //     next: (res) => {
+
+  //       this.imageUploading = false;
+
+  //       if (res.success) {
+
+  //         this.clearSelectedImage();
+  //         this.message = '';
+
+  //         console.log('Image sent successfully', res.data);
+
+  //       }
+
+  //     },
+
+  //     error: (err) => {
+
+  //       this.imageUploading = false;
+
+  //       console.error('Image upload error:', err);
+
+  //       alert(err.error?.message || 'Image upload failed');
+
+  //     }
+
+  //   });
+
+  // }
 
   // sendImage(): void {
   //   if (!this.selectedConversation) {
@@ -542,14 +615,140 @@ sendImage(): void {
   //     }
   //   });
   // }
-clearSelectedImage(): void {
 
-  if (this.imagePreview) {
-    URL.revokeObjectURL(this.imagePreview);
+  sendMultipleImages(): void {
+
+    if (!this.selectedConversation) {
+      alert('Please select a conversation.');
+      return;
+    }
+
+    if (!this.selectedImages.length) {
+      alert('Please select images.');
+      return;
+    }
+
+    this.imageUploading = true;
+
+    this.chatService.uploadImage(
+      this.selectedConversation.conversation_id,
+      this.selectedImages,
+      this.message
+    ).subscribe({
+
+      next: (res: any) => {
+
+        console.log('Upload response:', res);
+
+        if (res.success) {
+
+          this.chatService.getMessages(
+            this.selectedConversation.conversation_id
+          ).subscribe({
+            next: (messagesRes) => {
+              if (messagesRes.success) {
+                this.messages = messagesRes.data || [];
+                this.shouldScroll = true;
+              }
+            },
+            error: (err) => console.error('Message loading error:', err)
+          });
+
+          this.clearSelectedImages();
+          this.message = '';
+
+        }
+
+        this.imageUploading = false;
+
+      },
+
+      error: (err: any) => {
+
+        console.error('Upload failed:', err);
+
+        alert(err.error?.message || 'Image upload failed.');
+
+        this.imageUploading = false;
+
+      }
+
+    });
+
   }
 
-  this.selectedImage = null;
-  this.imagePreview = null;
+  clearSelectedImage(): void {
+    if (this.imagePreview) {
+      URL.revokeObjectURL(this.imagePreview);
+    }
+    this.selectedImage = null;
+    this.imagePreview = null;
+  }
 
-}
+  getMessages(conversationId: number): void {
+    this.chatService.getMessages(conversationId).subscribe({
+      next: (res: any) => {
+        console.log('Retrieved chat messages:', res.data);
+        this.messages = res.data || [];
+      },
+      error: (err) => {
+        console.error('Get messages error:', err);
+      }
+    });
+  }
+
+// sendMultipleImages(): void {
+
+//   if (!this.selectedConversation) {
+//     alert('Please select a conversation');
+//     return;
+//   }
+
+//   if (this.selectedImages.length === 0) {
+//     alert('Please select files');
+//     return;
+//   }
+
+//   this.imageUploading = true;
+
+//   this.chatService.uploadImages(
+//     this.selectedConversation.conversation_id,
+//     this.selectedImages,
+//     this.newMessage
+//   ).subscribe({
+
+//     next: (res: any) => {
+
+//       console.log('Upload response:', res);
+
+//       if (res.success) {
+
+//         this.clearSelectedImages();
+
+//         this.newMessage = '';
+
+//         this.getMessages(
+//           this.selectedConversation.conversation_id
+//         );
+
+//       }
+
+//       this.imageUploading = false;
+
+//     },
+
+//     error: (err: any) => {
+
+//       console.error('Upload error:', err);
+
+//       alert(err.error?.message || 'Upload failed');
+
+//       this.imageUploading = false;
+
+//     }
+
+//   });
+
+// }
+
 }

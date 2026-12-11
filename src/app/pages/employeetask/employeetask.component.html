@@ -1,0 +1,109 @@
+<div class="container">
+    <div class="container-fluid mt-4">
+
+  <div class="d-flex justify-content-between mb-4">
+
+    <h4>My Assigned Tasks</h4>
+
+    <button class="btn btn-outline-primary"
+            (click)="getEmployeeTasks()">
+      Refresh
+    </button>
+
+  </div>
+
+  <div class="card shadow-sm">
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+          <thead class="table-light">
+
+            <tr>
+              <th>Task ID</th>
+              <th>Task Name</th>
+              <th>Task Brief</th>
+              <th>Team</th>
+              <th>Assigned By</th>
+              <th>Assigned Date</th>
+              <th>Attachment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let task of tasks">
+
+              <td>{{task.Task_id}}</td>
+
+              <td>{{task.TaskName}}</td>
+
+              <td>{{task.TaskBrief}}</td>
+
+              <td>{{task.TeamName}}</td>
+
+              <td>{{task.AssignedBy}}</td>
+
+              <td>
+                {{task.Added_date | date:'dd-MM-yyyy'}}
+              </td>
+
+              <td>
+                <a *ngIf="task.Attachfile"
+                   [href]="task.Attachfile"
+                   target="_blank">
+                  View File
+                </a>
+              </td>
+
+              <td>
+
+                <select class="form-select"
+                        [(ngModel)]="task.Task_Status">
+
+                  <option *ngFor="let status of statuses"
+                          [value]="status">
+                    {{status}}
+                  </option>
+
+                </select>
+
+              </td>
+
+              <td>
+
+                <button class="btn btn-success btn-sm"
+                        (click)="updateTaskStatus(task)">
+                  Update
+                </button>
+
+              </td>
+
+            </tr>
+
+            <tr *ngIf="tasks.length === 0 && !loading">
+
+              <td colspan="9" class="text-center">
+                No tasks assigned to you.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+</div>

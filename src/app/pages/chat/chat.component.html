@@ -40,7 +40,7 @@
             <div class="contact-item" *ngFor="let user of users" (click)="startPrivateChat(user)">
 
                 <div class="avatar">
-                    {{user.name.charAt(0).toUpperCase()}}
+                    {{(user.name || 'U')?.charAt(0).toUpperCase()}}
                 </div>
 
                 <div class="contact-info">
@@ -66,7 +66,7 @@
                 (click)="openConversation(chat)">
 
                 <div class="avatar">
-                    {{chat.conversation_name?.charAt(0)?.toUpperCase() || 'G'}}
+                    {{(chat.conversation_name || 'U')?.charAt(0)?.toUpperCase() || 'G'}}
                 </div>
 
                 <div class="contact-info">
@@ -98,7 +98,8 @@
             <div class="chat-header">
 
                 <div class="avatar">
-                    {{selectedConversation.conversation_name?.charAt(0)?.toUpperCase() || 'G'}}
+                    {{(selectedConversation.conversation_name || 'U')?.charAt(0)?.toUpperCase() || 'G'}}
+                    <!-- {{selectedConversation.conversation_name?.charAt(0)?.toUpperCase() || 'G'}} -->
                 </div>
 
                 <div>
@@ -130,7 +131,7 @@
 
                 <div *ngFor="let msg of messages" class="message-row" [class.my-message]="isMyMessage(msg)">
                     <div class="avatar">
-                        {{msg.emp_name.charAt(0).toUpperCase()}}
+                        {{(msg.emp_name || 'U')?.charAt(0).toUpperCase()}}
                     </div>
                     <div class="message-bubble">
                         <small>
@@ -138,6 +139,50 @@
                         </small>
 
 
+<div *ngIf="msg.message_type === 'image' && msg.fileUrl"
+     class="chat-image-container">
+
+    <a [href]="msg.fileUrl"
+       target="_blank"
+       rel="noopener">
+
+        <img
+            [src]="msg.fileUrl"
+            alt="Shared image"
+            class="chat-image"
+        />
+
+    </a>
+
+    <a
+        [href]="msg.fileUrl"
+        [attr.download]="msg.file_name || 'chat-image'"
+        class="download-file">
+
+        <i class="bi bi-download"></i>
+        Download Image
+
+    </a>
+
+</div>
+
+<div *ngIf="msg.message_type === 'file' && msg.fileUrl"
+     class="chat-file-container">
+
+    <i class="bi bi-file-earmark"></i>
+
+    <span>{{ msg.file_name || 'Shared file' }}</span>
+
+    <a
+        [href]="msg.fileUrl"
+        [attr.download]="msg.file_name || 'download'">
+
+        <i class="bi bi-download"></i>
+        Download
+
+    </a>
+
+</div>
                         <!-- TEXT MESSAGE -->
                         <p *ngIf="msg.message">
                             {{msg.message}}
@@ -170,7 +215,7 @@
 
 
 
-            <div class="image-preview-area" *ngIf="imagePreview">
+            <!-- <div class="image-preview-area" *ngIf="imagePreview">
 
                 <div class="preview-content">
 
@@ -194,6 +239,14 @@
 
                 </div>
 
+            </div> -->
+            <div class="image-preview-area" *ngIf="imagePreviews.length">
+                <div class="preview-item" *ngFor="let preview of imagePreviews; let i = index">
+                    <img [src]="preview" alt="Image preview">
+                    <button type="button" (click)="removeSelectedImage(i)">
+                        ✕
+                    </button>
+                </div>
             </div>
 
 
@@ -203,23 +256,32 @@
                 <label class="attachment-btn" title="Attach Image">
 
                     <i class="bi bi-paperclip"></i>
-
-                    <input #imageInput type="file" accept="image/*" hidden (change)="onImageSelected($event)">
+                    <input #imageInput type="file" accept="image/*" multiple hidden
+                        (change)="onImagesSelected($event)" />
+                    <!-- <input #imageInput type="file" accept="image/*" hidden (change)="onImageSelected($event)"> -->
 
                 </label>
 
                 <!-- MESSAGE INPUT -->
                 <input type="text" class="form-control" placeholder="Type your message..." [(ngModel)]="message"
-                    (keydown.enter)="imagePreview ? sendImage() : sendMessage()" [disabled]="imageUploading">
+                    (keydown.enter)="imagePreview ? sendMultipleImages() : sendMessage()" [disabled]="imageUploading">
+                <button type="button" (click)="selectedImages.length > 0
+    ? sendMultipleImages()
+    : sendMessage()" [disabled]="imageUploading">
+
+                    <i class="bi bi-send-fill"></i>
+
+                </button>
 
                 <!-- SEND IMAGE OR TEXT -->
-                <button class="send-btn" (click)="imagePreview ? sendImage() : sendMessage()"
+                <!-- <button class="send-btn" (click)="imagePreview ? sendImage() : sendMessage()"
                     [disabled]="imageUploading || (!message.trim() && !imagePreview)">
 
                     <i class="bi" [ngClass]="imageUploading ? 'bi-hourglass-split' : 'bi-send-fill'">
                     </i>
 
-                </button>
+                </button> -->
+
 
             </div>
 

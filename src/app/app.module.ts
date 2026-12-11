@@ -22,6 +22,7 @@ import { ChatComponent } from './pages/chat/chat.component';
 import { RoleComponent } from './pages/role/role.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
+import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -39,6 +40,7 @@ import { AuthInterceptor } from './core/interceptors/auth.interceptor';
     ChatComponent,
     RoleComponent,
     ReportsComponent,
+    EmployeetaskComponent,
   ],
   imports: [
     BrowserModule,

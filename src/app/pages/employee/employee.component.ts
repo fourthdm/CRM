@@ -27,6 +27,7 @@ export class EmployeeComponent implements OnInit {
   ngOnInit(): void {
     this.getEmployee();
   }
+  
   Newemplyeeadd() {
     this.rest.Addemployeebyteam(this.employeeForm.value).subscribe((data: any) => {
       console.log(data);

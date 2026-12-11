@@ -415,3 +415,119 @@
   border-radius: 50%;
   cursor: pointer;
 }
+
+
+.image-preview-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border-top: 1px solid #eee;
+}
+
+.preview-item {
+  position: relative;
+  width: 85px;
+  height: 85px;
+}
+
+.preview-image {
+  width: 85px;
+  height: 85px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.preview-item button {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  border: none;
+  border-radius: 50%;
+  background: #ff5252;
+  color: white;
+  width: 23px;
+  height: 23px;
+  cursor: pointer;
+}
+.chat-image-container {
+    margin-top: 8px;
+}
+
+.chat-image {
+    max-width: 250px;
+    max-height: 250px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+    cursor: pointer;
+}
+
+.download-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: #edf3ff;
+    color: #2878e5;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.chat-file-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.chat-image-container {
+    margin-top: 10px;
+}
+
+.chat-image {
+    max-width: 250px;
+    max-height: 250px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    display: block;
+    cursor: pointer;
+}
+
+.download-file {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 7px 12px;
+    background: #edf3ff;
+    color: #2878e5;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.chat-file-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: #f1f5f9;
+    border-radius: 8px;
+}
+
+.chat-file-container a {
+    margin-left: auto;
+    color: #2878e5;
+    text-decoration: none;
+}
