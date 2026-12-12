@@ -34,17 +34,37 @@ export class RestService {
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/Allempinformationofteam', { headers: headers });
   }
-  
+
+
+
+  // UpdateTAsk(Task_id: number, data: any) {
+  //   return this._http.put(
+  //     `${this.apiurl}/UpdateEmployeeTaskStatus/${Task_id}`,
+  //     data,
+  //     { headers: this.getHeaders() }
+  //   );
+  // }
+
   EmployeeTask() {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/EmployeeTasks', { headers: headers });
   }
 
-  UpdateTAsk(data:any){
+  UpdateTAsk(Task_id: number, data: any) {
     this._state.CheckToken();
-    const headers = new HttpHeaders({'x-access-token':this._state.token});
-    return this._http.put(this.apiurl + '/UpdateEmployeeTaskStatus/' + data.Task_id,data);
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.put(this.apiurl + '/UpdateEmployeeTaskStatus/' + Task_id, data, { headers: headers });
+  }
+
+  AddTeamMembers(data: any) {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.post(this.apiurl + '/AddTeamMember', data, { headers: headers });
+  }
+
+  AllteamsMembers(){
+    return this._http.get(this.apiurl + '/AllTeamsMembers');
   }
 
   AddTeams(data: any) {
@@ -67,7 +87,7 @@ export class RestService {
     return this._http.get(this.apiurl + '/AllCompletedTask');
   }
 
-  TotalActiveTask(){
+  TotalActiveTask() {
     return this._http.get(this.apiurl + '/AllActiveTask');
   }
 

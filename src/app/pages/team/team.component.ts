@@ -10,17 +10,36 @@ import { RestService } from 'src/app/services/rest.service';
 export class TeamComponent implements OnInit {
 
   AllTeams: any[] = [];
-
+  employees: any[] = [];
+  TeamMembersData: any[] = [];
   Teamform: FormGroup;
+
+  Teammemberform: FormGroup;
 
   constructor(private _rest: RestService) {
     this.Teamform = new FormGroup({
       TeamName: new FormControl('', [Validators.required])
+    });
+
+    this.Teammemberform = new FormGroup({
+      team_id: new FormControl('', [Validators.required]),
+      emp_id: new FormControl('', [Validators.required])
     })
   }
 
   ngOnInit(): void {
     this.getteams();
+    this.getEmployee();
+    this.getAllTeamMembers()
+  }
+
+  getEmployee() {
+    this._rest.InformationbyteamName().subscribe((data: any) => {
+      console.log(data);
+      this.employees = data.data;
+    }, (err: any) => {
+      console.log(err);
+    })
   }
 
   getteams() {
@@ -39,6 +58,53 @@ export class TeamComponent implements OnInit {
       this.getteams();
       this.Teamform.reset;
     }, (err: any) => {
+      console.log(err);
+    });
+  }
+
+  // TeamMember() {
+  //   this._rest.AddTeamMembers(this.Teammemberform.value).subscribe((data: any) => {
+  //     this.TeamMembersData =  data.data;
+  //     console.log(data);
+  //   },(err:any)=>{
+  //     console.log(err);
+  //   });
+  // }
+
+  TeamMember() {
+    if (this.Teammemberform.invalid) {
+      this.Teammemberform.markAllAsTouched();
+      return;
+    }
+    const formData = this.Teammemberform.getRawValue();
+    const data = {
+      team_id: Number(formData.team_id),
+      emp_id: Number(formData.emp_id)
+    };
+    console.log('Sending Team Member Data:', data);
+    this._rest.AddTeamMembers(data).subscribe({
+      next: (res: any) => {
+        console.log(res);
+
+        alert(res.message);
+
+        this.Teammemberform.reset();
+
+        this.getAllTeamMembers();
+        this.getteams();
+      },
+      error: (err: any) => {
+        console.log('API Error:', err);
+        alert(err.error?.message || 'Something went wrong');
+      }
+    });
+  }
+
+  getAllTeamMembers() {
+    this._rest.AllteamsMembers().subscribe((data: any) => {
+      console.log(data);
+      this.TeamMembersData = data.data;
+    },(err:any)=>{
       console.log(err);
     });
   }

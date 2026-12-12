@@ -17,11 +17,8 @@
     <div class="card-body">
 
       <div class="table-responsive">
-
         <table class="table table-bordered table-hover">
-
           <thead class="table-light">
-
             <tr>
               <th>Task ID</th>
               <th>Task Name</th>
@@ -39,6 +36,42 @@
           <tbody>
 
             <tr *ngFor="let task of tasks">
+
+  <td>{{task.Task_id}}</td>
+
+  <td>{{task.TaskName}}</td>
+
+  <td>{{task.TaskBrief}}</td>
+
+  <td>{{task.TeamName}}</td>
+
+  <td>{{task.AssignedBy}}</td>
+
+  <td>
+    {{task.Added_date | date:'dd-MM-yyyy'}}
+  </td>
+
+  <td>
+    <select class="form-select"
+            [(ngModel)]="task.Task_Status">
+
+      <option *ngFor="let status of statuses"
+              [value]="status">
+        {{status}}
+      </option>
+
+    </select>
+  </td>
+
+  <td>
+    <button class="btn btn-success btn-sm"
+            (click)="updateTaskStatus(task)">
+      Update
+    </button>
+  </td>
+
+</tr>
+            <!-- <tr *ngFor="let task of tasks">
 
               <td>{{task.Task_id}}</td>
 
@@ -85,7 +118,7 @@
 
               </td>
 
-            </tr>
+            </tr> -->
 
             <tr *ngIf="tasks.length === 0 && !loading">
 

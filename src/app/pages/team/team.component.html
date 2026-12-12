@@ -1,5 +1,10 @@
 <div class="container">
-
+    <br><br>
+    <div class="text-end">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            ADD New Team <i class="fa-solid fa-user-plus"></i>
+        </button>
+    </div>
     <br><br>
     <div class="card-body">
         <div class="table-responsive">
@@ -25,11 +30,39 @@
         </div>
     </div>
 
+    <br><br>
     <div class="text-end">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            ADD New Team <i class="fa-solid fa-user-plus"></i>
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModalMember">
+            Create a Teams <i class="fa-solid fa-user-plus"></i>
         </button>
     </div>
+    
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Id </b> </th>
+                        <th scope="col"> <b>Team Name </b> </th>
+                        <th scope="col"> <b>Employee Name </b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of TeamMembersData , let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.team_id }}</td>
+                        <td>{{e.TeamName}}</td>
+                        <td>{{e.emp_names}}</td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
 
     <!-- Modal For Add Admin -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -49,6 +82,49 @@
                         <br>
                         <button type="submit" class="btn btn-success">Add Team</button>
                     </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal For Create a Team Member -->
+    <div class="modal fade" id="exampleModalMember" tabindex="-1" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="exampleModalLabel">Create Team </h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form [formGroup]="Teammemberform" (ngSubmit)="TeamMember()">
+                        <div class="col-md-12">
+                            <label for="team_id">Team Name:</label>
+                            <select class="form-select" formControlName="team_id" id="team_id">
+                                <option value="">Select Team</option>
+                                <option *ngFor="let team of AllTeams" [value]="team.team_id">
+                                    {{ team.TeamName }}
+                                </option>
+                            </select>
+                        </div>
+                        <br>
+                        <div class="col-md-12">
+                            <label for="emp_id">Employee Name:</label>
+                            <select class="form-select" formControlName="emp_id" id="emp_id">
+                                <option value="">Select Employee</option>
+                                <option *ngFor="let emp of employees" [value]="emp.emp_id">
+                                    {{ emp.emp_name }}
+                                </option>
+                            </select>
+                        </div>
+                        <br>
+                        <button type="submit" class="btn btn-success" [disabled]="Teammemberform.invalid">
+                            Add Team Member
+                        </button>
+                    </form>
+
                 </div>
             </div>
         </div>
