@@ -20,7 +20,7 @@
                 <label class="d-block mb-2">
                     <input type="checkbox" [checked]="selectedMemberKeys.includes(user.user_key)"
                         (change)="toggleGroupMember(user.user_key)">
-                    {{user.name}} ({{user.role}})
+                    {{user.name}} ({{user.designation}})
                 </label>
             </div>
 
@@ -139,50 +139,38 @@
                         </small>
 
 
-<div *ngIf="msg.message_type === 'image' && msg.fileUrl"
-     class="chat-image-container">
+                        <div *ngIf="msg.message_type === 'image' && msg.fileUrl" class="chat-image-container">
 
-    <a [href]="msg.fileUrl"
-       target="_blank"
-       rel="noopener">
+                            <a [href]="msg.fileUrl" target="_blank" rel="noopener">
 
-        <img
-            [src]="msg.fileUrl"
-            alt="Shared image"
-            class="chat-image"
-        />
+                                <img [src]="msg.fileUrl" alt="Shared image" class="chat-image" />
 
-    </a>
+                            </a>
 
-    <a
-        [href]="msg.fileUrl"
-        [attr.download]="msg.file_name || 'chat-image'"
-        class="download-file">
+                            <a [href]="msg.fileUrl" [attr.download]="msg.file_name || 'chat-image'"
+                                class="download-file">
 
-        <i class="bi bi-download"></i>
-        Download Image
+                                <i class="bi bi-download"></i>
+                                Download Image
 
-    </a>
+                            </a>
 
-</div>
+                        </div>
 
-<div *ngIf="msg.message_type === 'file' && msg.fileUrl"
-     class="chat-file-container">
+                        <div *ngIf="msg.message_type === 'file' && msg.fileUrl" class="chat-file-container">
 
-    <i class="bi bi-file-earmark"></i>
+                            <i class="bi bi-file-earmark"></i>
 
-    <span>{{ msg.file_name || 'Shared file' }}</span>
+                            <span>{{ msg.file_name || 'Shared file' }}</span>
 
-    <a
-        [href]="msg.fileUrl"
-        [attr.download]="msg.file_name || 'download'">
+                            <a [href]="msg.fileUrl" [attr.download]="msg.file_name || 'download'">
 
-        <i class="bi bi-download"></i>
-        Download
+                                <i class="bi bi-download"></i>
+                                Download
 
-    </a>
+                            </a>
 
-</div>
+                        </div>
                         <!-- TEXT MESSAGE -->
                         <p *ngIf="msg.message">
                             {{msg.message}}

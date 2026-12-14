@@ -331,37 +331,29 @@ export class ChatComponent implements OnInit {
   }
 
   createGroup(): void {
-
     if (!this.groupName.trim()) {
       alert('Enter group name');
       return;
     }
-
     if (this.selectedMemberKeys.length === 0) {
       alert('Select group members');
       return;
     }
-
     this.chatService.createGroup(
       this.groupName,
       this.selectedMemberKeys
     ).subscribe({
       next: (res) => {
-
         if (res.success) {
-
           this.groupName = '';
           this.selectedMemberKeys = [];
           this.showGroupForm = false;
-
           this.chatService.joinConversation(
             res.conversation_id
           );
 
           this.loadConversations();
-
         }
-
       },
       error: (err) => {
         alert(err.error?.message || 'Group creation failed');
@@ -371,9 +363,7 @@ export class ChatComponent implements OnInit {
   }
 
   sendMessage(): void {
-
     const text = this.message.trim();
-
     if (!text || !this.selectedConversation) {
       return;
     }
@@ -383,10 +373,9 @@ export class ChatComponent implements OnInit {
         this.selectedConversation.conversation_id,
       message: text
     });
-
     this.message = '';
-
   }
+
   isMyMessage(msg: any): boolean {
     return msg.sender_key === this.currentUserKey;
   }
@@ -400,13 +389,9 @@ export class ChatComponent implements OnInit {
   }
 
   ngOnDestroy(): void {
-
     this.subscriptions.unsubscribe();
     this.clearSelectedImage();
-
   }
-
-
 
   selectedImages: File[] = [];
   imagePreviews: string[] = [];
@@ -474,12 +459,9 @@ export class ChatComponent implements OnInit {
   removeSelectedImage(index: number): void {
 
     URL.revokeObjectURL(this.imagePreviews[index]);
-
     this.selectedImages.splice(index, 1);
     this.imagePreviews.splice(index, 1);
   }
-
-
 
   onImageSelected(event: Event): void {
 
@@ -491,7 +473,6 @@ export class ChatComponent implements OnInit {
     }
 
     const file = input.files[0];
-
     console.log('Selected image:', file);
     console.log('Image type:', file.type);
     console.log('Image size:', file.size);
@@ -508,19 +489,14 @@ export class ChatComponent implements OnInit {
       input.value = '';
       return;
     }
-
     // Remove previous preview
     if (this.imagePreview) {
       URL.revokeObjectURL(this.imagePreview);
     }
-
     this.selectedImage = file;
-
     // Generate preview URL
     this.imagePreview = URL.createObjectURL(file);
-
     console.log('Image preview URL:', this.imagePreview);
-
   }
 
 

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { RestService } from 'src/app/services/rest.service';
 
 @Component({
@@ -7,16 +8,13 @@ import { RestService } from 'src/app/services/rest.service';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
- user: any;
-
+  
+  user: any;
   userType = '';
 
-  constructor(private auth: RestService ) {
-
+  constructor(private auth: RestService, private _router: Router) {
     this.user = this.auth.getUser();
-
     this.userType = this.auth.getUserType() || '';
-
   }
 
   get userName(): string {
@@ -24,12 +22,11 @@ export class HeaderComponent {
     if (this.userType === 'Admin') {
       return this.user?.username || 'Admin';
     }
-
     return this.user?.emp_name || 'Employee';
-
   }
 
   logout() {
-    this.auth.logout();
+    localStorage.removeItem('token');
+    this._router.navigate(['/login'])
   }
 }

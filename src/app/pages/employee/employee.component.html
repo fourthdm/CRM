@@ -1,6 +1,13 @@
-<div class="container">
+<div class="container-fluid">
 
     <br><br>
+    <div class="text-end">
+        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
+            ADD New Employee <i class="fa-solid fa-user-plus"></i>
+        </button>
+    </div>
+
+    <br>
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered">
@@ -26,7 +33,7 @@
                         <td>{{e.emp_email}}</td>
                         <td>{{e.address}}</td>
                         <td>{{e.designation}}</td>
-                        <td>{{e.teams}}</td>
+                        <td>{{e.TeamName}}</td>
                         <td>{{e.status}}</td>
                         <td>{{e.added_date | date}}</td>
                         <td>{{e.updated_date | date}}</td>
@@ -39,11 +46,6 @@
         </div>
     </div>
 
-    <div class="text-end">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            ADD New Employee <i class="fa-solid fa-user-plus"></i>
-        </button>
-    </div>
 
     <!-- Modal For ADD Admin -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">

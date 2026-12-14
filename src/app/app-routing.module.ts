@@ -11,25 +11,51 @@ import { ChatComponent } from './pages/chat/chat.component';
 import { TaskComponent } from './pages/task/task.component';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 
+
 const routes: Routes = [
-  { path: ' ', redirectTo: 'login', pathMatch: "full" },
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+
   { path: 'login', component: AdminloginComponent },
+
   {
-    path: 'home', component: HomeComponent, children: [
+    path: 'home',
+    component: MainlayoutComponent,
+    children: [
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
-      { path: 'dashboard', component: MainlayoutComponent },
+      { path: 'dashboard', component: DashboardComponent },
       { path: 'admin', component: AdminComponent, title: 'Admin pages' },
       { path: 'employee', component: EmployeeComponent },
       { path: 'team', component: TeamComponent },
       { path: 'tasks', component: TaskComponent },
       { path: 'chat', component: ChatComponent },
-      { path: 'EmployeeTask', component: EmployeetaskComponent },
+      { path: 'employeeTask', component: EmployeetaskComponent },
 
       { path: '**', redirectTo: 'dashboard' }
     ]
   },
+
   { path: '**', redirectTo: 'login' }
 ];
+
+// const routes: Routes = [
+//   { path: ' ', redirectTo: 'login', pathMatch: "full" },
+//   { path: 'login', component: AdminloginComponent },
+//   {
+//     path: 'home', component: HomeComponent, children: [
+//       { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
+//       { path: 'dashboard', component: MainlayoutComponent },
+//       { path: 'admin', component: AdminComponent, title: 'Admin pages' },
+//       { path: 'employee', component: EmployeeComponent },
+//       { path: 'team', component: TeamComponent },
+//       { path: 'tasks', component: TaskComponent },
+//       { path: 'chat', component: ChatComponent },
+//       { path: 'employeeTask', component: EmployeetaskComponent },
+
+//       { path: '**', redirectTo: 'dashboard' }
+//     ]
+//   },
+//   { path: '**', redirectTo: 'login' }
+// ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

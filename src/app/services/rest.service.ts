@@ -134,7 +134,7 @@ export class RestService {
   }
 
   getUserType(): string | null {
-    return localStorage.getItem('userType');
+    return localStorage.getItem('user');
   }
 
   isLoggedIn(): boolean {
