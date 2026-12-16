@@ -47,6 +47,25 @@ export class ChatComponent implements OnInit {
     this.loadCurrentUser();
 
     this.subscriptions.add(
+      this.chatService.onConversationUpdated()
+        .subscribe((data: any) => {
+
+          // Refresh recent conversations for this employee
+          this.loadConversations();
+
+          // If this conversation is already open,
+          // refresh its messages from MySQL.
+          if (
+            Number(this.selectedConversation?.conversation_id) ===
+            Number(data.conversation_id)
+          ) {
+            this.getMessages(Number(data.conversation_id));
+          }
+
+        })
+    );
+
+    this.subscriptions.add(
       this.chatService.onReceiveMessage()
         .subscribe((msg: any) => {
 
@@ -54,7 +73,9 @@ export class ChatComponent implements OnInit {
             this.selectedConversation?.conversation_id;
 
           if (
-            Number(msg.conversation_id) === Number(selectedId)
+            Number(msg.conversation_id) ===
+            Number(this.selectedConversation?.conversation_id)
+            // Number(msg.conversation_id) === Number(selectedId)
           ) {
             this.messages.push(msg);
             this.shouldScroll = true;
@@ -72,11 +93,8 @@ export class ChatComponent implements OnInit {
   }
 
   loadCurrentUser(): void {
-
     try {
-
       const token = this.chatService.getToken();
-
       const payload = JSON.parse(
         atob(token.split('.')[1])
       );
@@ -499,6 +517,10 @@ export class ChatComponent implements OnInit {
     console.log('Image preview URL:', this.imagePreview);
   }
 
+  onImageError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    console.error('Image failed to load:', img.src);
+  }
 
   // sendImage(): void {
 
@@ -673,58 +695,58 @@ export class ChatComponent implements OnInit {
     });
   }
 
-// sendMultipleImages(): void {
+  // sendMultipleImages(): void {
 
-//   if (!this.selectedConversation) {
-//     alert('Please select a conversation');
-//     return;
-//   }
+  //   if (!this.selectedConversation) {
+  //     alert('Please select a conversation');
+  //     return;
+  //   }
 
-//   if (this.selectedImages.length === 0) {
-//     alert('Please select files');
-//     return;
-//   }
+  //   if (this.selectedImages.length === 0) {
+  //     alert('Please select files');
+  //     return;
+  //   }
 
-//   this.imageUploading = true;
+  //   this.imageUploading = true;
 
-//   this.chatService.uploadImages(
-//     this.selectedConversation.conversation_id,
-//     this.selectedImages,
-//     this.newMessage
-//   ).subscribe({
+  //   this.chatService.uploadImages(
+  //     this.selectedConversation.conversation_id,
+  //     this.selectedImages,
+  //     this.newMessage
+  //   ).subscribe({
 
-//     next: (res: any) => {
+  //     next: (res: any) => {
 
-//       console.log('Upload response:', res);
+  //       console.log('Upload response:', res);
 
-//       if (res.success) {
+  //       if (res.success) {
 
-//         this.clearSelectedImages();
+  //         this.clearSelectedImages();
 
-//         this.newMessage = '';
+  //         this.newMessage = '';
 
-//         this.getMessages(
-//           this.selectedConversation.conversation_id
-//         );
+  //         this.getMessages(
+  //           this.selectedConversation.conversation_id
+  //         );
 
-//       }
+  //       }
 
-//       this.imageUploading = false;
+  //       this.imageUploading = false;
 
-//     },
+  //     },
 
-//     error: (err: any) => {
+  //     error: (err: any) => {
 
-//       console.error('Upload error:', err);
+  //       console.error('Upload error:', err);
 
-//       alert(err.error?.message || 'Upload failed');
+  //       alert(err.error?.message || 'Upload failed');
 
-//       this.imageUploading = false;
+  //       this.imageUploading = false;
 
-//     }
+  //     }
 
-//   });
+  //   });
 
-// }
+  // }
 
 }

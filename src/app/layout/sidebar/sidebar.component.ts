@@ -55,6 +55,13 @@ export class SidebarComponent {
       },
 
       {
+        name: 'Project Management',
+        icon: 'bi-clipboard-check',
+        route: '/home/project',
+        show: true
+      },
+
+      {
         name: 'Live Chat',
         icon: 'bi-chat-dots',
         route: '/home/chat',

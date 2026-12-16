@@ -122,6 +122,19 @@ export class SocketService {
 
   }
 
+  onConversationUpdated(): Observable<any> {
+    return new Observable(observer => {
+      const handler = (data: any) => {
+        observer.next(data);
+      };
+      this.socket.on('conversation_updated', handler);
+      return () => {
+        this.socket.off('conversation_updated', handler);
+      };
+    });
+
+  }
+
   onReceiveMessage(): Observable<any> {
 
     return new Observable(observer => {
@@ -178,57 +191,4 @@ export class SocketService {
     );
   }
 
-  // uploadImage(
-  //   conversationId: number,
-  //   file: File,
-  //   caption: string
-  // ): Observable<any> {
-
-
-
-  //   const formData = new FormData();
-
-  //   formData.append(
-  //     'conversation_id',
-  //     conversationId.toString()
-  //   );
-
-  //   formData.append('file', file);
-
-  //   formData.append('message', caption);
-
-  //   return this.http.post(
-  //     `${this.API}/upload`,
-  //     formData,
-  //     {
-  //       headers: {
-  //         'x-access-token': this.getToken()
-  //       }
-  //     }
-  //   );
-
-  // }
-
-  // uploadImage(
-  //   conversationId: number,
-  //   file: File,
-  //   caption: string
-  // ): Observable<any> {
-
-  //   const formData = new FormData();
-
-  //   formData.append('conversation_id', conversationId.toString());
-  //   formData.append('file', file);
-  //   formData.append('message', caption);
-
-  //   return this.http.post(
-  //     `${this.API}/upload`,
-  //     formData,
-  //     {
-  //       headers: this.getHeaders()
-  //     }
-  //   );
-
-  // }
-
-}
+}   

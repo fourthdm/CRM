@@ -23,6 +23,7 @@ import { RoleComponent } from './pages/role/role.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
+import { ProjectComponent } from './pages/project/project.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -41,6 +42,7 @@ import { EmployeetaskComponent } from './pages/employeetask/employeetask.compone
     RoleComponent,
     ReportsComponent,
     EmployeetaskComponent,
+    ProjectComponent,
   ],
   imports: [
     BrowserModule,

@@ -1,0 +1,594 @@
+
+<div class="container-fluid project-page">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header d-flex justify-content-between align-items-center flex-wrap">
+    <div>
+      <h3 class="page-title">
+        <i class="bi bi-folder-plus me-2"></i>
+        Add New Project
+      </h3>
+      <p class="text-muted mb-0">
+        Create a project and assign employees to your team.
+      </p>
+    </div>
+
+    <button type="button"
+            class="btn btn-outline-secondary"
+            (click)="resetForm()">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>
+      Reset Form
+    </button>
+  </div>
+
+  <!-- SUCCESS MESSAGE -->
+  <div class="alert alert-success alert-dismissible fade show"
+       *ngIf="successMessage">
+    <i class="bi bi-check-circle-fill me-2"></i>
+    {{successMessage}}
+
+    <button type="button"
+            class="btn-close"
+            (click)="successMessage = ''">
+    </button>
+  </div>
+
+  <!-- ERROR MESSAGE -->
+  <div class="alert alert-danger alert-dismissible fade show"
+       *ngIf="errorMessage">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    {{errorMessage}}
+
+    <button type="button"
+            class="btn-close"
+            (click)="errorMessage = ''">
+    </button>
+  </div>
+
+  <form (ngSubmit)="addProject()" #projectForm="ngForm">
+
+    <div class="row g-4">
+
+      <!-- LEFT SECTION -->
+      <div class="col-lg-8">
+
+        <!-- PROJECT DETAILS CARD -->
+        <div class="card project-card">
+
+          <div class="card-header">
+            <h5>
+              <i class="bi bi-info-circle me-2"></i>
+              Project Information
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <div class="row g-3">
+
+              <!-- PROJECT NAME -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Project Name <span class="text-danger">*</span>
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="Project_Name"
+                       [(ngModel)]="Project_Name"
+                       placeholder="Enter project name"
+                       required>
+              </div>
+
+              <!-- PROJECT TYPE -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Project Type <span class="text-danger">*</span>
+                </label>
+
+                <select class="form-select"
+                        name="Project_Type"
+                        [(ngModel)]="Project_Type"
+                        required>
+
+                  <option value="">Select Project Type</option>
+                  <option value="Website Development">Website Development</option>
+                  <option value="Web Application">Web Application</option>
+                  <option value="Digital Marketing">Digital Marketing</option>
+                  <option value="SEO">SEO</option>
+                  <option value="Social Media Marketing">Social Media Marketing</option>
+                  <option value="Graphic Design">Graphic Design</option>
+                  <option value="Software Development">Software Development</option>
+                  <option value="Other">Other</option>
+
+                </select>
+              </div>
+
+              <!-- PROJECT DESCRIPTION -->
+              <div class="col-12">
+                <label class="form-label">
+                  Project Description
+                </label>
+
+                <textarea class="form-control"
+                          rows="5"
+                          name="Project_Description"
+                          [(ngModel)]="Project_Description"
+                          placeholder="Enter project description...">
+                </textarea>
+              </div>
+
+              <!-- DEADLINE -->
+              <div class="col-md-6">
+                <label class="form-label">
+                  Project Deadline <span class="text-danger">*</span>
+                </label>
+
+                <input type="date"
+                       class="form-control"
+                       name="Deadline"
+                       [(ngModel)]="Deadline"
+                       [min]="'' | date:'yyyy-MM-dd'"
+                       required>
+              </div>
+
+                <div class="col-md-6">
+                <label class="form-label">
+                 Status <span class="text-danger">*</span>
+                </label>
+
+                <select class="form-select"
+                        name="Status"
+                        [(ngModel)]="Status"
+                        required>
+
+                  <option value="">Select Project Status</option>
+                  <option value="Active">Active</option>
+                  <option value="On Going">On Going</option>
+                  <option value="Close">Close</option>
+                  <option value="Other">Other</option>
+
+                </select>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TEAM ASSIGNMENT CARD -->
+        <div class="card project-card mt-4">
+
+          <div class="card-header">
+            <h5>
+              <i class="bi bi-people me-2"></i>
+              Team & Employee Assignment
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <!-- SELECT TEAM -->
+            <div class="mb-4">
+
+              <label class="form-label">
+                Select Team <span class="text-danger">*</span>
+              </label>
+
+              <select class="form-select"
+                      name="Team_id"
+                      [(ngModel)]="Team_id"
+                      (change)="onTeamChange()"
+                      required>
+
+                <option [ngValue]="null">Select Team</option>
+
+                <option *ngFor="let team of teams"
+                        [ngValue]="team.team_id">
+
+                  {{team.TeamName}}
+
+                </option>
+
+              </select>
+
+              <div *ngIf="isLoadingTeams" class="text-muted mt-2">
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Loading teams...
+              </div>
+
+            </div>
+
+            <!-- EMPLOYEE LIST -->
+            <div *ngIf="Team_id">
+
+              <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+
+                <div>
+                  <h6 class="mb-1">Select Employees</h6>
+                  <small class="text-muted">
+                    Select employees to assign to this project.
+                  </small>
+                </div>
+
+                <span class="badge bg-primary">
+                  {{selectedEmpIds.length}} Selected
+                </span>
+
+              </div>
+
+              <!-- LOADING -->
+              <div *ngIf="isLoadingEmployees"
+                   class="text-center py-4">
+
+                <div class="spinner-border text-primary"></div>
+                <p class="text-muted mt-2 mb-0">
+                  Loading employees...
+                </p>
+
+              </div>
+
+              <!-- EMPLOYEE DATA -->
+              <div *ngIf="!isLoadingEmployees && employees.length > 0">
+
+                <!-- SELECT ALL -->
+                <div class="select-all-box mb-3">
+
+                  <input type="checkbox"
+                         id="selectAll"
+                         class="form-check-input"
+                         [checked]="employees.length > 0 &&
+                           selectedEmpIds.length === employees.length"
+                         (change)="selectAllEmployees($event)">
+
+                  <label for="selectAll" class="form-check-label">
+                    Select All Employees
+                  </label>
+
+                </div>
+
+                <!-- EMPLOYEE CARDS -->
+                <div class="employee-list">
+
+                  <div class="employee-item"
+                       *ngFor="let emp of employees">
+
+                    <div class="form-check">
+
+                      <input type="checkbox"
+                             class="form-check-input"
+                             [id]="'emp_' + emp.emp_id"
+                             [checked]="isEmployeeSelected(emp.emp_id)"
+                             (change)="toggleEmployee(emp.emp_id, $event)">
+
+                      <label class="form-check-label w-100"
+                             [for]="'emp_' + emp.emp_id">
+
+                        <div class="employee-info">
+
+                          <div class="employee-avatar">
+                            {{emp.emp_name.charAt(0).toUpperCase()}}
+                          </div>
+
+                          <div class="employee-details">
+
+                            <h6>{{emp.emp_name}}</h6>
+
+                            <small>
+                              {{emp.Team_Designation || emp.designation || 'No designation'}}
+                            </small>
+
+                            <small *ngIf="emp.emp_email">
+                              {{emp.emp_email}}
+                            </small>
+
+                          </div>
+
+                        </div>
+
+                      </label>
+
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <!-- NO EMPLOYEES -->
+              <div *ngIf="!isLoadingEmployees && employees.length === 0"
+                   class="empty-state">
+
+                <i class="bi bi-people"></i>
+
+                <h6>No Employees Found</h6>
+
+                <p class="text-muted mb-0">
+                  No active employees are assigned to this team.
+                </p>
+
+              </div>
+
+            </div>
+
+            <div *ngIf="!Team_id" class="empty-state">
+              <i class="bi bi-diagram-3"></i>
+              <p class="text-muted mb-0">
+                Please select a team to view employees.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT SECTION -->
+      <div class="col-lg-4">
+
+        <!-- PROJECT FILE UPLOAD CARD -->
+        <div class="card project-card">
+
+          <div class="card-header">
+            <h5>
+              <i class="bi bi-paperclip me-2"></i>
+              Project Attachments
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <label class="form-label">
+              Upload Project Input Files
+            </label>
+
+            <div class="upload-box">
+
+              <input type="file"
+                     id="projectFiles"
+                     class="d-none"
+                     multiple
+                     accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.webp"
+                     (change)="onProjectFilesSelected($event)">
+
+              <label for="projectFiles" class="upload-label">
+
+                <i class="bi bi-cloud-arrow-up"></i>
+
+                <h6>Click to upload files</h6>
+
+                <p class="text-muted mb-1">
+                  PDF, DOC, DOCX, TXT and Images
+                </p>
+
+                <small class="text-muted">
+                  Maximum 10 MB per file
+                </small>
+
+              </label>
+
+            </div>
+
+            <!-- SELECTED FILE COUNT -->
+            <div class="d-flex justify-content-between mt-3 mb-2">
+
+              <span class="fw-semibold">
+                Selected Files
+              </span>
+
+              <span class="badge bg-secondary">
+                {{selectedFiles.length}} / {{maxFiles}}
+              </span>
+
+            </div>
+
+            <!-- FILE PREVIEW -->
+            <div *ngIf="selectedFiles.length > 0"
+                 class="uploaded-files">
+
+              <div class="file-item"
+                   *ngFor="let file of selectedFiles; let i = index">
+
+                <!-- IMAGE PREVIEW -->
+                <div class="file-preview"
+                     *ngIf="file.preview">
+
+                  <img [src]="file.preview"
+                       [alt]="file.name">
+
+                </div>
+
+                <!-- FILE ICON -->
+                <div class="file-icon"
+                     *ngIf="!file.preview">
+
+                  <i [class]="getFileIcon(file.type)"></i>
+
+                </div>
+
+                <div class="file-details">
+
+                  <h6 [title]="file.name">
+                    {{file.name}}
+                  </h6>
+
+                  <small class="text-muted">
+                    {{formatFileSize(file.size)}}
+                  </small>
+
+                </div>
+
+                <button type="button"
+                        class="btn btn-sm btn-outline-danger"
+                        title="Remove file"
+                        (click)="removeProjectFile(i)">
+
+                  <i class="bi bi-trash"></i>
+
+                </button>
+
+              </div>
+
+            </div>
+
+            <div *ngIf="selectedFiles.length === 0"
+                 class="text-center text-muted py-3">
+
+              <i class="bi bi-file-earmark fs-3"></i>
+
+              <p class="mb-0 mt-2">
+                No files selected
+              </p>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PROJECT SUMMARY -->
+        <div class="card project-card mt-4">
+
+          <div class="card-header">
+            <h5>
+              <i class="bi bi-clipboard-check me-2"></i>
+              Project Summary
+            </h5>
+          </div>
+
+          <div class="card-body">
+
+            <div class="summary-item">
+              <span>Project Name</span>
+              <strong>
+                {{Project_Name || 'Not entered'}}
+              </strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Project Type</span>
+              <strong>
+                {{Project_Type || 'Not selected'}}
+              </strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Team</span>
+              <strong>
+                {{getSelectedTeamName()}}
+              </strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Employees</span>
+              <strong>
+                {{selectedEmpIds.length}}
+              </strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Attachments</span>
+              <strong>
+                {{selectedFiles.length}}
+              </strong>
+            </div>
+
+            <div class="summary-item">
+              <span>Deadline</span>
+              <strong>
+                {{Deadline || 'Not selected'}}
+              </strong>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FORM ACTIONS -->
+    <div class="form-actions mt-4">
+
+      <button type="button"
+              class="btn btn-outline-secondary"
+              (click)="resetForm()"
+              [disabled]="isSubmitting">
+
+        <i class="bi bi-x-circle me-1"></i>
+        Cancel / Reset
+
+      </button>
+
+      <button type="submit"
+              class="btn btn-primary"
+              [disabled]="isSubmitting || isLoadingEmployees || isLoadingTeams">
+
+        <span *ngIf="isSubmitting"
+              class="spinner-border spinner-border-sm me-2">
+        </span>
+
+        <i *ngIf="!isSubmitting"
+           class="bi bi-plus-circle me-1">
+        </i>
+
+        {{isSubmitting ? 'Creating Project...' : 'Create Project'}}
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>
+
+{{projects| json}}
+
+<div class="container-fluid">
+    <div class="row">
+            <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Project code </b> </th>
+                        <th scope="col"> <b>Project Name </b> </th>
+                        <th scope="col"> <b>Project Type</b> </th>
+                        <th scope="col"> <b>Project Description</b> </th>
+                        <th scope="col"> <b>Attachfile</b> </th>
+                        <th scope="col"> <b>Team Name</b> </th>
+                        <th scope="col"> <b>Deadline</b> </th>
+                        <th scope="col"> <b>Assigned_Date</b> </th>
+                        <th scope="col"> <b>Added Date</b> </th>
+                        <th scope="col"> <b>Updated Date</b> </th>
+                        <th scope="col"> <b>Completed Date</b> </th>
+                        <th scope="col"> <b>Task Status</b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of projects, let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.Project_code}}</td>
+                        <td>{{e.Project_Name}}</td>
+                        <td>{{e.Project_Type}}</td>
+                        <td>{{e.Project_Description}}</td>
+                        <td>{{e.Project_Inputdata}}</td>
+                        <td>{{e.TeamName}}</td>
+                        <td>{{e.Deadline}}</td>
+                        <td>{{e.Assigned_Date}}</td>
+                        <td>{{e.Added_Date | date}}</td>
+                        <td>{{e.Updated_Date | date}}</td>
+                        <td>{{e.Completed_Date | date}}</td>
+                        <td>{{e.Status}}</td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    </div>
+</div>

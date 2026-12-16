@@ -162,5 +162,11 @@ export class RestService {
   }
 
 
+  AllProjects(){
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.get(this.apiurl + '/AllProjects', { headers: headers });
+  }
+
 
 }
