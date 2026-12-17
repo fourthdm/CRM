@@ -36,7 +36,22 @@
             Create a Teams <i class="fa-solid fa-user-plus"></i>
         </button>
     </div>
-    
+
+    <div class="col-md-6">
+        <label for="team_id"> <b>Select Team Name.</b> <br>
+            <select name="team_id" id="team_id" [(ngModel)]="team_id" class="form-select"
+                placeholder="Select Team Name" aria-label="Multiple select example">
+                <option *ngFor="let b of AllTeams" [value]="b.team_id">
+                    {{b.TeamName}}</option>
+            </select>
+        </label>
+        <button style="margin-left: 3%;" class="btn btn-success" (click)="findTeamMembers()">Search</button>
+        <button class="btn btn-secondary" (click)="getAllTeamMembers()" title="Reset a Data"><i
+                class="fa-solid fa-arrows-rotate"></i></button><br>
+    </div>
+
+<br><br>
+
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered">
@@ -45,6 +60,7 @@
                         <th scope="col"> <b>Sr.No. </b> </th>
                         <th scope="col"> <b>Id </b> </th>
                         <th scope="col"> <b>Team Name </b> </th>
+                        <th scope="col"> <b>Team Designation </b> </th>
                         <th scope="col"> <b>Employee Name </b> </th>
                     </tr>
                 </thead>
@@ -53,7 +69,8 @@
                         <td>{{i+1}}</td>
                         <td>{{e.team_id }}</td>
                         <td>{{e.TeamName}}</td>
-                        <td>{{e.emp_names}}</td>
+                        <td>{{e.Team_Designation}}</td>
+                        <td>{{e.emp_name}}</td>
                     </tr>
                     <div class="text-center">
                         <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
@@ -117,6 +134,23 @@
                                 <option *ngFor="let emp of employees" [value]="emp.emp_id">
                                     {{ emp.emp_name }}
                                 </option>
+                            </select>
+                        </div>
+                        <br>
+                        <div class="col-md-12">
+                            <label for="designation">Employee Designation:</label>
+                            <select class="form-select" formControlName="designation" id="designation">
+                                <option value="">Select Team Designation </option>
+                                <option value="Manager">Manager</option>
+                                <option value="HR">HR</option>
+                                <option value="Team Leader">Team Leader</option>
+                                <option value="Full-Stack-Developer">Full-Stack-Developer</option>
+                                <option value="Developer">Developer</option>
+                                <option value="Designer">Designer</option>
+                                <option value="Tester">Tester</option>
+                                <option value="QC">QC</option>
+                                <option value="Coordinator">Coordinator</option>
+                                <option value="Engineer">Engineer</option>
                             </select>
                         </div>
                         <br>

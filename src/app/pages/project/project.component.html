@@ -146,7 +146,7 @@
                   <option value="Active">Active</option>
                   <option value="On Going">On Going</option>
                   <option value="Close">Close</option>
-                  <option value="Other">Other</option>
+                  <option value="Hold">Hold</option>
 
                 </select>
               </div>
@@ -271,29 +271,19 @@
                           </div>
 
                           <div class="employee-details">
-
                             <h6>{{emp.emp_name}}</h6>
-
                             <small>
                               {{emp.Team_Designation || emp.designation || 'No designation'}}
                             </small>
-
                             <small *ngIf="emp.emp_email">
                               {{emp.emp_email}}
                             </small>
-
                           </div>
-
                         </div>
-
                       </label>
-
                     </div>
-
                   </div>
-
                 </div>
-
               </div>
 
               <!-- NO EMPLOYEES -->
@@ -558,6 +548,7 @@
                         <th scope="col"> <b>Project Description</b> </th>
                         <th scope="col"> <b>Attachfile</b> </th>
                         <th scope="col"> <b>Team Name</b> </th>
+                        <th scope="col"> <b>Employee Name</b> </th>
                         <th scope="col"> <b>Deadline</b> </th>
                         <th scope="col"> <b>Assigned_Date</b> </th>
                         <th scope="col"> <b>Added Date</b> </th>
@@ -575,8 +566,9 @@
                         <td>{{e.Project_Description}}</td>
                         <td>{{e.Project_Inputdata}}</td>
                         <td>{{e.TeamName}}</td>
-                        <td>{{e.Deadline}}</td>
-                        <td>{{e.Assigned_Date}}</td>
+                        <td>{{e.Employee_Names}}</td>
+                        <td>{{e.Deadline | date}}</td>
+                        <td>{{e.Assigned_Date| date}}</td>
                         <td>{{e.Added_Date | date}}</td>
                         <td>{{e.Updated_Date | date}}</td>
                         <td>{{e.Completed_Date | date}}</td>

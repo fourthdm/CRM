@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { RestService } from 'src/app/services/rest.service';
 
@@ -8,6 +8,8 @@ import { RestService } from 'src/app/services/rest.service';
   styleUrls: ['./team.component.css']
 })
 export class TeamComponent implements OnInit {
+
+  @Input() team_id: any;
 
   AllTeams: any[] = [];
   employees: any[] = [];
@@ -23,7 +25,8 @@ export class TeamComponent implements OnInit {
 
     this.Teammemberform = new FormGroup({
       team_id: new FormControl('', [Validators.required]),
-      emp_id: new FormControl('', [Validators.required])
+      emp_id: new FormControl('', [Validators.required]),
+      designation: new FormControl('', [Validators.required])
     })
   }
 
@@ -79,7 +82,8 @@ export class TeamComponent implements OnInit {
     const formData = this.Teammemberform.getRawValue();
     const data = {
       team_id: Number(formData.team_id),
-      emp_id: Number(formData.emp_id)
+      emp_id: Number(formData.emp_id),
+      designation: String(formData.designation)
     };
     console.log('Sending Team Member Data:', data);
     this._rest.AddTeamMembers(data).subscribe({
@@ -104,7 +108,20 @@ export class TeamComponent implements OnInit {
     this._rest.AllteamsMembers().subscribe((data: any) => {
       console.log(data);
       this.TeamMembersData = data.data;
-    },(err:any)=>{
+    }, (err: any) => {
+      console.log(err);
+    });
+  }
+
+  findTeamMembers() {
+    this._rest.findTeamMembers({ team_id: this.team_id }).subscribe((data: any) => {
+      if (data && data.data && data.data.length > 0) {
+        console.log(data);
+        this.TeamMembersData = data.data;
+      } else {
+        this.TeamMembersData = []
+      }
+    }, (err: any) => {
       console.log(err);
     });
   }

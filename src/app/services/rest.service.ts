@@ -35,8 +35,6 @@ export class RestService {
     return this._http.get(this.apiurl + '/Allempinformationofteam', { headers: headers });
   }
 
-
-
   // UpdateTAsk(Task_id: number, data: any) {
   //   return this._http.put(
   //     `${this.apiurl}/UpdateEmployeeTaskStatus/${Task_id}`,
@@ -51,6 +49,12 @@ export class RestService {
     return this._http.get(this.apiurl + '/EmployeeTasks', { headers: headers });
   }
 
+  EmployeeProject() {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.get(this.apiurl + '/EmployeeProjects', { headers: headers });
+  }
+
   UpdateTAsk(Task_id: number, data: any) {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
@@ -63,7 +67,13 @@ export class RestService {
     return this._http.post(this.apiurl + '/AddTeamMember', data, { headers: headers });
   }
 
-  AllteamsMembers(){
+  findTeamMembers(data: any) {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.post(this.apiurl + '/TeamsMembersbyTeam', data, { headers: headers });
+  }
+
+  AllteamsMembers() {
     return this._http.get(this.apiurl + '/AllTeamsMembers');
   }
 
@@ -161,12 +171,16 @@ export class RestService {
     this._router.navigate(['/login']);
   }
 
-
-  AllProjects(){
+  AllProjects() {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/AllProjects', { headers: headers });
   }
 
+  ProjectbyId(Project_id:any) {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.get(this.apiurl + '/projectbyid/' + Project_id, { headers: headers });
+  }
 
 }

@@ -11,6 +11,7 @@ import { ChatComponent } from './pages/chat/chat.component';
 import { TaskComponent } from './pages/task/task.component';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 import { ProjectComponent } from './pages/project/project.component';
+import { ViewprojectComponent } from './views/viewproject/viewproject.component';
 
 
 const routes: Routes = [
@@ -31,7 +32,7 @@ const routes: Routes = [
       { path: 'tasks', component: TaskComponent },
       { path: 'chat', component: ChatComponent },
       { path: 'employeeTask', component: EmployeetaskComponent },
-
+      { path: 'viewprojects/:Project_id', component:ViewprojectComponent},
       { path: '**', redirectTo: 'dashboard' }
     ]
   },

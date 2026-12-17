@@ -24,6 +24,7 @@ import { ReportsComponent } from './pages/reports/reports.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 import { ProjectComponent } from './pages/project/project.component';
+import { ViewprojectComponent } from './views/viewproject/viewproject.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -43,6 +44,7 @@ import { ProjectComponent } from './pages/project/project.component';
     ReportsComponent,
     EmployeetaskComponent,
     ProjectComponent,
+    ViewprojectComponent,
   ],
   imports: [
     BrowserModule,
@@ -59,7 +61,8 @@ import { ProjectComponent } from './pages/project/project.component';
         closeButton: true
       }
     ),
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    
 
   ],
   providers: [{

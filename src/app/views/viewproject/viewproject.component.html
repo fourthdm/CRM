@@ -1,0 +1,219 @@
+<!-- <div class="container-fluid">
+    <div class="row">
+        <h3>Project Details :</h3>
+        <br><br>
+        <div class="card" *ngFor="let p of AllProjects, let i= index">
+            <div class="card-body">
+                <div class="text-start">
+                    <b>Deadline : </b>{{p.Deadline | date}}
+                </div>
+                <div class="text-end">
+                    <b>Added_Date : </b>{{p.Added_Date | date}}
+                </div>
+                <b> Project Code : </b> {{p.Project_code}} <br>
+                <b> Project Name : </b>{{p.Project_Name}} <br>
+                <b> Project Type : </b>{{p.Project_Type}} <br>
+                <b> Project Description : </b> {{p.Project_Description}} <br>
+                <b> Team Name : </b>{{p.TeamName}} <br>
+                <b> Employee Name : </b>{{p.Employee_Names}} <br>
+                <b> Updated_Date : </b>{{p.Updated_Date | date}} <br>
+                <b> Submitted Date : </b>{{p.Submitted_Date |date}} <br>
+                <b> Completed Date : </b>{{p.Completed_Date |date}} <br>
+                <b> Assigned Date : </b>{{p.Assigned_Date | date}} <br>
+                <b> Status : </b>{{p.Status}} <br>
+                <b> Project_Inputdata : </b>{{p.Project_Inputdata}} <br>
+            </div>
+            <div *ngFor="let file of projectFiles" class="file-item">
+
+  <div class="file-info">
+    <i class="bi bi-file-earmark-text"></i>
+
+    <span>{{ file.file_name }}</span>
+  </div>
+
+  <button
+    *ngIf="file.file_name.toLowerCase().endsWith('.txt')"
+    class="btn btn-primary btn-sm"
+    (click)="viewTxtFile(file.file_url)">
+    View TXT
+  </button>
+
+  <button
+    *ngIf="file.file_name.toLowerCase().endsWith('.docx')"
+    class="btn btn-primary btn-sm"
+    (click)="viewDocxFile(file.file_url)">
+    View DOCX
+  </button>
+
+  <a
+    [href]="file.file_url"
+    target="_blank"
+    download
+    class="btn btn-success btn-sm">
+    Download
+  </a>
+
+</div>
+
+<div *ngIf="showTxtPreview" class="preview-box">
+
+  <h5>Text File Preview</h5>
+
+  <pre>{{ txtContent }}</pre>
+
+  <button class="btn btn-secondary"
+          (click)="showTxtPreview = false">
+    Close
+  </button>
+
+</div>
+
+
+<div *ngIf="showDocxPreview" class="preview-box">
+
+  <h5>Word Document Preview</h5>
+
+  <div id="docx-container"></div>
+
+  <button class="btn btn-secondary"
+          (click)="showDocxPreview = false">
+    Close
+  </button>
+
+</div>  
+        </div>
+    </div>
+</div> -->
+
+
+<div class="container-fluid">
+
+  <h3 class="mb-4">Project Details</h3>
+
+  <div class="card mb-4 shadow-sm"
+       *ngFor="let p of AllProjects">
+
+    <div class="card-body">
+
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <b>Deadline:</b> {{p.Deadline | date:'dd-MM-yyyy'}}
+        </div>
+
+        <div class="col-md-6 text-md-end">
+          <b>Added Date:</b> {{p.Added_Date | date:'dd-MM-yyyy'}}
+        </div>
+      </div>
+
+      <hr>
+
+      <p><b>Project Code:</b> {{p.Project_code}}</p>
+      <p><b>Project Name:</b> {{p.Project_Name}}</p>
+      <p><b>Project Type:</b> {{p.Project_Type}}</p>
+      <p><b>Description:</b> {{p.Project_Description}}</p>
+      <p><b>Team Name:</b> {{p.TeamName}}</p>
+      <p><b>Employee Names:</b> {{p.Employee_Names}}</p>
+
+      <p><b>Updated Date:</b> {{p.Updated_Date | date:'dd-MM-yyyy'}}</p>
+      <p><b>Submitted Date:</b> {{p.Submitted_Date | date:'dd-MM-yyyy'}}</p>
+      <p><b>Completed Date:</b> {{p.Completed_Date | date:'dd-MM-yyyy'}}</p>
+      <p><b>Assigned Date:</b> {{p.Assigned_Date | date:'dd-MM-yyyy'}}</p>
+      <p><b>Status:</b> {{p.Project_Status || p.Status}}</p>
+
+      <hr>
+
+      <!-- PROJECT ATTACHMENTS -->
+      <h5 class="mb-3">
+        <i class="bi bi-paperclip"></i>
+        Project Attachments
+      </h5>
+
+      <div *ngIf="p.files?.length > 0; else noFiles">
+
+        <div class="file-item"
+             *ngFor="let file of p.files">
+
+          <div class="file-info">
+
+            <i class="bi bi-file-earmark-text fs-3"></i>
+
+            <div>
+              <strong>{{file.file_name}}</strong>
+              <small class="text-muted d-block">
+                {{file.file_type}}
+              </small>
+            </div>
+
+          </div>
+
+          <div class="file-actions">
+
+            <!-- TXT PREVIEW -->
+            <button
+              *ngIf="file.file_name?.toLowerCase().endsWith('.txt')"
+              class="btn btn-primary btn-sm"
+              (click)="viewTxtFile(file.file_url, file.file_name)">
+              <i class="bi bi-eye"></i> Preview
+            </button>
+
+            <!-- DOCX PREVIEW -->
+            <button
+              *ngIf="file.file_name?.toLowerCase().endsWith('.docx')"
+              class="btn btn-primary btn-sm"
+              (click)="viewDocxFile(file.file_url, file.file_name)">
+              <i class="bi bi-eye"></i> Preview
+            </button>
+
+            <!-- DOWNLOAD -->
+            <button
+              class="btn btn-success btn-sm"
+              (click)="downloadFile(file.file_url, file.file_name)">
+              <i class="bi bi-download"></i> Download
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <ng-template #noFiles>
+        <p class="text-muted">No attachments available for this project.</p>
+      </ng-template>
+
+    </div>
+  </div>
+
+  <!-- TXT PREVIEW -->
+  <div *ngIf="showTxtPreview" class="preview-box">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5>{{selectedFileName}}</h5>
+
+      <button class="btn btn-danger btn-sm"
+              (click)="closePreview()">
+        Close
+      </button>
+    </div>
+
+    <pre>{{txtContent}}</pre>
+
+  </div>
+
+  <!-- DOCX PREVIEW -->
+  <div *ngIf="showDocxPreview" class="preview-box">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5>{{selectedFileName}}</h5>
+
+      <button class="btn btn-danger btn-sm"
+              (click)="closePreview()">
+        Close
+      </button>
+    </div>
+
+    <div id="docx-container"></div>
+
+  </div>
+
+</div>

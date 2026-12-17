@@ -94,6 +94,32 @@
           </button>
         </div>
 
+            <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Id </b> </th>
+                        <th scope="col"> <b>Project Name </b> </th>
+                        <th scope="col"> <b>Project Type </b> </th>
+                        <th scope="col"> <b>Project Details </b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of projects , let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.Project_code }}</td>
+                        <td>{{e.Project_Name}}</td>
+                        <td>{{e.Project_Type}}</td>
+                        <td><button class="btn btn-success" [routerLink]="['/home/viewprojects', e.Project_id]">Project Details</button></td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+
         <div class="empty-state">
           <i class="bi bi-bar-chart-line"></i>
           <h6 [routerLink]="['/home/employeeTask']">Task Analytics</h6>

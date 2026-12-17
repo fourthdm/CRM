@@ -61,6 +61,7 @@ export class DashboardComponent implements OnInit {
     this.Allteam();
     this.AllActiveTask();
     this.AllCompletedTask();
+    this.getEmployeeProject();
   }
 
   get welcomeName(): string {
@@ -100,9 +101,54 @@ export class DashboardComponent implements OnInit {
     this.auth.TotalActiveTask().subscribe((data: any) => {
       this.TotalActiveTask = data.data;
       console.log(data);
-    },(err:any)=>{
+    }, (err: any) => {
       console.log(err);
     });
   }
+
+
+  projects: any[] = [];
+  loading = false;
+
+  statuses = [
+    'Active',
+    'In Progress',
+    'Completed',
+    'On Hold'
+  ];
+
+  // getEmployeeProject() {
+  //   this.loading = true;
+
+  //   this.auth.EmployeeProject().subscribe({
+  //     next: (res: any) => {
+  //       this.projects = res.projects || [];
+  //       this.loading = false;
+
+  //       console.log('Employee projects:', this.projects);
+  //     },
+  //     error: (err) => {
+  //       console.error(err);
+  //       this.loading = false;
+  //     }
+  //   });
+  // }
+getEmployeeProject() {
+  this.auth.EmployeeProject().subscribe({
+    next: (response: any) => {
+      console.log('Employee Projects:', response);
+
+      if (response.success) {
+        this.projects = response.data || [];
+      } else {
+        this.projects = [];
+      }
+    },
+    error: (err: any) => {
+      console.error('Employee Projects Error:', err);
+      this.projects = [];
+    }
+  });
+}
 
 }
