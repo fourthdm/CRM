@@ -1,4 +1,3 @@
-<!-- <router-outlet></router-outlet> -->
 <div class="dashboard-page">
 
   <div class="page-title">
@@ -20,9 +19,6 @@
 
   </div>
 
-
-  <!-- Statistics -->
-
   <div class="row g-4 mb-4">
 
     <div class="col-xl-3 col-md-6" *ngFor="let item of statistics">
@@ -42,7 +38,6 @@
       <div class="stat-card">
         <div class="stat-content">
           <p>Total Teams</p>
-          <!-- <p>{{item.title}}</p> -->
           <h3 *ngFor="let i of Totalteam">{{i.totalteam}}</h3>
           <small>Number of Teams</small>
         </div>
@@ -54,8 +49,19 @@
     <div class="col-xl-3 col-md-6" *ngFor="let item of statistics">
       <div class="stat-card">
         <div class="stat-content">
+          <p>Total Projects</p>
+          <h3 *ngFor="let i of TotalProject">{{i.totalproject}}</h3>
+          <small>Number of Projects</small>
+        </div>
+        <div class="stat-icon" [ngClass]="item.color2"> <i class="bi" [ngClass]="item.icon2"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-3 col-md-6" *ngFor="let item of statistics">
+      <div class="stat-card">
+        <div class="stat-content">
           <p>Active Tasks</p>
-          <!-- <p>{{item.title}}</p> -->
           <h3 *ngFor="let i of TotalActiveTask">{{i.totaltask}}</h3>
           <small>Number of Tasks</small>
         </div>
@@ -68,7 +74,6 @@
       <div class="stat-card">
         <div class="stat-content">
           <p>Completed Tasks</p>
-          <!-- <p>{{item.title}}</p> -->
           <h3 *ngFor="let i of TotalCompleteTask">{{i.totaltask}}</h3>
           <small>Number of Task</small>
         </div>
@@ -86,8 +91,8 @@
       <div class="dashboard-card">
         <div class="card-heading">
           <div>
-            <h5>Task Overview</h5>
-            <p>Monitor your team's task performance</p>
+            <h5>Projects Overview</h5>
+            <p>List of project which is assign to you.</p>
           </div>
           <button class="btn btn-light btn-sm">
             <i class="bi bi-three-dots"></i>

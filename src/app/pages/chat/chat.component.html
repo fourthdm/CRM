@@ -99,7 +99,6 @@
 
                 <div class="avatar">
                     {{(selectedConversation.conversation_name || 'U')?.charAt(0)?.toUpperCase() || 'G'}}
-                    <!-- {{selectedConversation.conversation_name?.charAt(0)?.toUpperCase() || 'G'}} -->
                 </div>
 
                 <div>
@@ -217,12 +216,6 @@
   {{ msg.message }}
 </p>
 
-
-                        <!-- <p *ngIf="msg.message">
-                            {{msg.message}}
-                        </p> -->
-
-                        <!-- IMAGE MESSAGE -->
                  <div *ngIf="msg.message_type === 'image' && msg.file">
   <img
     [src]="msg.file"
@@ -230,21 +223,13 @@
     class="chat-image"
   />
 </div>
-                        <!-- <a *ngIf="msg.message_type === 'image' && msg.file" [href]="msg.file" target="_blank">
-
-                            <img [src]="msg.file" class="chat-shared-image" alt="Shared image" loading="lazy">
-
-                        </a> -->
+               
 
                         <span class="message-time">
                             {{msg.timestamp | date:'shortTime'}}
                         </span>
 
                         <p>{{msg.designation}}</p>
-
-                        <!-- <span class="message-time">
-                            {{msg.timestamp | date:'shortTime'}}
-                        </span> -->
 
                     </div>
 
@@ -291,24 +276,15 @@
         </ng-container>
 
 
-        <!-- WHEN NO CHAT IS SELECTED -->
         <ng-template #noChat>
-
             <div class="no-chat-selected">
-
                 <i class="bi bi-chat-dots"></i>
-
                 <h4>Welcome to FourthDM Chat</h4>
-
                 <p>
                     Select an employee from the left side
                     to start a conversation.
                 </p>
-
             </div>
-
         </ng-template>
-
     </div>
-
 </div>

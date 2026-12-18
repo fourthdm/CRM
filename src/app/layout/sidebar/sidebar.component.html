@@ -31,7 +31,22 @@
                 {{item.name}}
             </span>
 
+            <!-- CHAT NOTIFICATION -->
+            <span *ngIf="item.name === 'Live Chat' && chatCount > 0" class="chat-badge">
+
+                {{chatCount > 99 ? '99+' : chatCount}}
+
+            </span>
+
         </a>
+
+        <!-- <a *ngFor="let item of menuItems" [hidden]="!item.show" [routerLink]="item.route" routerLinkActive="active"
+            [routerLinkActiveOptions]="{exact: true}" class="menu-link">
+            <i class="bi" [ngClass]="item.icon"></i>
+            <span *ngIf="isOpen">
+                {{item.name}}
+            </span>
+        </a> -->
 
     </div>
 
@@ -43,4 +58,4 @@
 
     </div>
 
-</div>  
+</div>

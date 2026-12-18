@@ -1,5 +1,6 @@
 import { Component, ElementRef, OnInit, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { ChatService } from 'src/app/services/chat.service';
 import { SocketService } from 'src/app/services/socket.service';
 
 @Component({
@@ -21,20 +22,15 @@ export class ChatComponent implements OnInit {
   members: any[] = [];
 
   selectedConversation: any = null;
-
   message = '';
-
   groupName = '';
   selectedMemberKeys: string[] = [];
-
   showGroupForm = false;
-
   currentUserKey = '';
-
   private subscriptions = new Subscription();
   private shouldScroll = false;
 
-  constructor(private chatService: SocketService) { }
+  constructor(private chatService: SocketService, private chatNotification: ChatService) { }
 
   ngOnInit(): void {
 
@@ -89,7 +85,6 @@ export class ChatComponent implements OnInit {
 
         })
     );
-
   }
 
   loadCurrentUser(): void {
@@ -123,19 +118,47 @@ export class ChatComponent implements OnInit {
     });
 
   }
+loadConversations(): void {
 
-  loadConversations(): void {
+  this.chatService.getConversations().subscribe({
 
-    this.chatService.getConversations().subscribe({
-      next: (res) => {
-        if (res.success) {
-          this.conversations = res.data;
-        }
-      },
-      error: (err) => console.error(err)
-    });
+    next: (res: any) => {
 
-  }
+      console.log('Conversations API:', res);
+
+      if (res.success) {
+
+        this.conversations = res.data || [];
+
+        // Count unread conversations
+        const count = this.conversations.filter(
+          (chat: any) => Number(chat.unread_count) > 0
+        ).length;
+
+        console.log('Unread conversation count:', count);
+
+        // Send count to Sidebar
+        this.chatNotification.setUnreadCount(count);
+
+      }
+
+    },
+
+    error: (err) => console.error('Conversation API error:', err)
+
+  });
+
+}
+  // loadConversations(): void {
+  //   this.chatService.getConversations().subscribe({
+  //     next: (res) => {
+  //       if (res.success) {
+  //         this.conversations = res.data;
+  //       }
+  //     },
+  //     error: (err) => console.error(err)
+  //   });
+  // }
 
   openConversation(conversation: any): void {
 
@@ -145,101 +168,47 @@ export class ChatComponent implements OnInit {
     }
 
     this.selectedConversation = conversation;
-
     this.messages = [];
     this.members = [];
-
     const conversationId =
       Number(conversation.conversation_id);
-
     this.chatService.joinConversation(conversationId);
-
     this.chatService.getMessages(conversationId).subscribe({
-
       next: (res) => {
-
         if (res.success) {
           this.messages = res.data || [];
         }
-
         this.shouldScroll = true;
         this.chatService.markRead(conversationId);
-
       },
-
       error: (err) => {
         console.error('Message loading error:', err);
       }
-
     });
 
     this.chatService.getMembers(conversationId).subscribe({
-
       next: (res) => {
         this.members = res.data || [];
       },
-
       error: (err) => {
         console.error('Members loading error:', err);
       }
-
     });
-
   }
 
-  // openConversation(conversation: any): void {
-
-  //   this.selectedConversation = conversation;
-
-  //   this.messages = [];
-  //   this.members = [];
-
-  //   this.chatService.joinConversation(
-  //     conversation.conversation_id
-  //   );
-
-  //   this.chatService.getMessages(
-  //     conversation.conversation_id
-  //   ).subscribe({
-  //     next: (res) => {
-  //       this.messages = res.data || [];
-  //       this.shouldScroll = true;
-
-  //       this.chatService.markRead(
-  //         conversation.conversation_id
-  //       );
-  //     }
-  //   });
-
-  //   this.chatService.getMembers(
-  //     conversation.conversation_id
-  //   ).subscribe({
-  //     next: (res) => {
-  //       this.members = res.data || [];
-  //     }
-  //   });
-
-  // }
-
-
   startPrivateChat(user: any): void {
-
     if (!user || !user.user_key) {
       console.error('Invalid selected user:', user);
       return;
     }
-
     this.chatService.createPrivateChat(
       user.user_key
     ).subscribe({
-
       next: (res) => {
-
         if (!res.success || !res.conversation_id) {
           alert('Unable to create conversation.');
           return;
         }
-
         const conversationId = Number(res.conversation_id);
 
         this.chatService.joinConversation(conversationId);

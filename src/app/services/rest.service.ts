@@ -93,6 +93,10 @@ export class RestService {
     return this._http.get(this.apiurl + '/TotalEmployee')
   }
 
+  TotalProjects() {
+    return this._http.get(this.apiurl + '/TotalProject')
+  }
+
   TotalCompleteTask() {
     return this._http.get(this.apiurl + '/AllCompletedTask');
   }

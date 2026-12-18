@@ -12,6 +12,7 @@ export class DashboardComponent implements OnInit {
 
   Totalteam: any[] = [];
   TotalEmployee: any[] = [];
+  TotalProject : any[]=[];
 
   TotalActiveTask: any[] = [];
   TotalCompleteTask: any[] = [];
@@ -59,6 +60,7 @@ export class DashboardComponent implements OnInit {
   ngOnInit(): void {
     this.AllEmployee();
     this.Allteam();
+    this.AllProject();
     this.AllActiveTask();
     this.AllCompletedTask();
     this.getEmployeeProject();
@@ -84,6 +86,15 @@ export class DashboardComponent implements OnInit {
       this.TotalEmployee = data.data;
       console.log(data);
     }, (err: any) => {
+      console.log(err);
+    });
+  }
+
+  AllProject() {
+    this.auth.TotalProjects().subscribe((data: any) => {
+      this.TotalProject = data.data;
+      console.log(data);
+    },(err:any)=>{
       console.log(err);
     });
   }
@@ -133,22 +144,22 @@ export class DashboardComponent implements OnInit {
   //     }
   //   });
   // }
-getEmployeeProject() {
-  this.auth.EmployeeProject().subscribe({
-    next: (response: any) => {
-      console.log('Employee Projects:', response);
+  getEmployeeProject() {
+    this.auth.EmployeeProject().subscribe({
+      next: (response: any) => {
+        console.log('Employee Projects:', response);
 
-      if (response.success) {
-        this.projects = response.data || [];
-      } else {
+        if (response.success) {
+          this.projects = response.data || [];
+        } else {
+          this.projects = [];
+        }
+      },
+      error: (err: any) => {
+        console.error('Employee Projects Error:', err);
         this.projects = [];
       }
-    },
-    error: (err: any) => {
-      console.error('Employee Projects Error:', err);
-      this.projects = [];
-    }
-  });
-}
+    });
+  }
 
 }
