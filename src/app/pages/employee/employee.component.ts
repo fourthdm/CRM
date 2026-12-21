@@ -49,5 +49,59 @@ export class EmployeeComponent implements OnInit {
     })
   }
 
+  
+  liked: boolean = false;
 
+  Show() {
+    this.liked = !this.liked;
+  }
+
+  selectedempId: number = 0;
+
+  adminPassword: string = '';
+
+  deletionReason: string = '';
+  openDeleteModal(id: number) {
+    this.selectedempId = id;
+  }
+
+  DeleteCustomer() {
+    if (!this.adminPassword ||
+      this.adminPassword.trim() === '') {
+      alert('Please enter Admin Password');
+      return;
+    }
+    if (!this.deletionReason ||
+      this.deletionReason.trim() === '') {
+      alert('Please enter deletion reason');
+      return;
+    }
+    if (this.deletionReason.trim().length < 5) {
+      alert('Please enter a valid deletion reason');
+      return;
+    }
+    this.rest.Deleteemployee(
+      this.selectedempId,
+      this.adminPassword,
+      this.deletionReason.trim()
+    )
+      .subscribe({
+        next: (res: any) => {
+          alert(res.message);
+          if (res.success) {
+            this.adminPassword = '';
+            this.deletionReason = '';
+            this.selectedempId = 0;
+            this.getEmployee();
+          }
+        },
+        error: (err) => {
+          console.log(err);
+          alert(
+            err.error?.message ||
+            'Something went wrong'
+          );
+        }
+      });
+  }
 }

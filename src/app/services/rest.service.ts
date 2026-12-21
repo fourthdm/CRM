@@ -35,14 +35,6 @@ export class RestService {
     return this._http.get(this.apiurl + '/Allempinformationofteam', { headers: headers });
   }
 
-  // UpdateTAsk(Task_id: number, data: any) {
-  //   return this._http.put(
-  //     `${this.apiurl}/UpdateEmployeeTaskStatus/${Task_id}`,
-  //     data,
-  //     { headers: this.getHeaders() }
-  //   );
-  // }
-
   EmployeeTask() {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
@@ -185,6 +177,12 @@ export class RestService {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/projectbyid/' + Project_id, { headers: headers });
+  }
+
+  Deleteemployee(emp_id: number, password: string, Deletion_Reason: string) {
+    this._state.CheckToken();
+    const headers = new HttpHeaders({ 'x-access-token': this._state.token });
+    return this._http.post(this.apiurl + "/Deleteemployee/" + emp_id, { password, Deletion_Reason }, { headers });
   }
 
 }

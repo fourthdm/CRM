@@ -25,28 +25,55 @@ export class SocketService {
     });
 
   }
+connectSocket(): void {
 
-  connectSocket(): void {
+  if (this.socket) {
 
-    if (this.socket?.connected) return;
+    // Already connected or currently connecting
+    if (this.socket.connected || this.socket.active) {
+      return;
+    }
 
-    this.socket?.disconnect();
-
-    this.socket = io('http://localhost:3000', {
-      auth: {
-        token: this.getToken()
-      }
-    });
-
-    this.socket.on('connect', () => {
-      console.log('Connected to FourthDM Chat');
-    });
-
-    this.socket.on('connect_error', (error) => {
-      console.error('Chat connection error:', error.message);
-    });
-
+    this.socket.connect();
+    return;
   }
+
+  this.socket = io(this.API, {
+    auth: {
+      token: this.getToken()
+    }
+  });
+
+  this.socket.on('connect', () => {
+    console.log('Connected to FourthDM Chat');
+  });
+
+  this.socket.on('connect_error', (error) => {
+    console.error('Chat connection error:', error.message);
+  });
+
+}
+  // connectSocket(): void {
+
+  //   if (this.socket?.connected) return;
+
+  //   this.socket?.disconnect();
+
+  //   this.socket = io('http://localhost:3000', {
+  //     auth: {
+  //       token: this.getToken()
+  //     }
+  //   });
+
+  //   this.socket.on('connect', () => {
+  //     console.log('Connected to FourthDM Chat');
+  //   });
+
+  //   this.socket.on('connect_error', (error) => {
+  //     console.error('Chat connection error:', error.message);
+  //   });
+
+  // }
 
   getUsers(): Observable<any> {
     return this.http.get(
@@ -77,13 +104,11 @@ export class SocketService {
   }
 
   createPrivateChat(user_key: string): Observable<any> {
-
     return this.http.post(
       `${this.API}/private`,
       { user_key },
       { headers: this.getHeaders() }
     );
-
   }
 
   createGroup(
@@ -190,5 +215,4 @@ export class SocketService {
       }
     );
   }
-
 }   
