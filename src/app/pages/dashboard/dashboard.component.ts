@@ -1,4 +1,5 @@
 import { Component, CSP_NONCE, OnInit } from '@angular/core';
+import { jwtDecode } from 'jwt-decode';
 import { RestService } from 'src/app/services/rest.service';
 
 @Component({
@@ -8,11 +9,14 @@ import { RestService } from 'src/app/services/rest.service';
 })
 export class DashboardComponent implements OnInit {
 
+  isadmin: boolean = false;
   user: any;
+
+  Alltasks: any[] = [];
 
   Totalteam: any[] = [];
   TotalEmployee: any[] = [];
-  TotalProject : any[]=[];
+  TotalProject: any[] = [];
 
   TotalActiveTask: any[] = [];
   TotalCompleteTask: any[] = [];
@@ -30,26 +34,10 @@ export class DashboardComponent implements OnInit {
       icon3: 'bi-clipboard-check',
       color3: 'orange',
       icon4: 'bi-check-circle',
-      color4: 'green'
+      color4: 'green',
+      icon5: 'bi bi-boxes',
+      color5: 'blue',
     },
-    // {
-    //   title: 'Total Teams',
-    //   value: '--',
-    //   icon: 'bi-diagram-3',
-    //   color: 'purple'
-    // },
-    // {
-    //   title: 'Active Tasks',
-    //   value: '--',
-    //   icon: 'bi-clipboard-check',
-    //   color: 'orange'
-    // },
-    // {
-    //   title: 'Completed Tasks',
-    //   value: '--',
-    //   icon: 'bi-check-circle',
-    //   color: 'green'
-    // }
   ];
 
   constructor(private auth: RestService) {
@@ -57,19 +45,29 @@ export class DashboardComponent implements OnInit {
     this.userType = this.auth.getUserType() || '';
   }
 
+  Employeedata: any;
+
   ngOnInit(): void {
     this.AllEmployee();
     this.Allteam();
     this.AllProject();
     this.AllActiveTask();
     this.AllCompletedTask();
+    this.getEmployeeTask();
     this.getEmployeeProject();
-  }
 
-  get welcomeName(): string {
-    return this.userType === 'Admin'
-      ? this.user?.username || 'Admin'
-      : this.user?.emp_name || 'Employee';
+    const token = localStorage.getItem('token');
+    if (token) {
+      const decoded: any = jwtDecode(token);
+
+      this.Employeedata = decoded;
+
+      const allowdesignation = ['admin', 'manager', 'hr', 'team lead'];
+
+      const designation = (decoded.designation || '').trim().toLowerCase();
+
+      this.isadmin = allowdesignation.includes(designation);
+    }
   }
 
   Allteam() {
@@ -94,7 +92,7 @@ export class DashboardComponent implements OnInit {
     this.auth.TotalProjects().subscribe((data: any) => {
       this.TotalProject = data.data;
       console.log(data);
-    },(err:any)=>{
+    }, (err: any) => {
       console.log(err);
     });
   }
@@ -117,7 +115,6 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-
   projects: any[] = [];
   loading = false;
 
@@ -128,22 +125,21 @@ export class DashboardComponent implements OnInit {
     'On Hold'
   ];
 
-  // getEmployeeProject() {
-  //   this.loading = true;
+  getEmployeeTask() {
+    this.loading = true;
+    this.auth.EmployeeTask().subscribe({
+      next: (res: any) => {
+        this.Alltasks = res.tasks || [];
+        this.loading = false;
+        console.log('Employee tasks:', this.Alltasks);
+      },
+      error: (err) => {
+        console.error(err);
+        this.loading = false;
+      }
+    });
+  }
 
-  //   this.auth.EmployeeProject().subscribe({
-  //     next: (res: any) => {
-  //       this.projects = res.projects || [];
-  //       this.loading = false;
-
-  //       console.log('Employee projects:', this.projects);
-  //     },
-  //     error: (err) => {
-  //       console.error(err);
-  //       this.loading = false;
-  //     }
-  //   });
-  // }
   getEmployeeProject() {
     this.auth.EmployeeProject().subscribe({
       next: (response: any) => {

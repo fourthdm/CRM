@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { jwtDecode } from 'jwt-decode';
 import { RestService } from 'src/app/services/rest.service';
 
 @Component({
@@ -8,13 +9,19 @@ import { RestService } from 'src/app/services/rest.service';
   styleUrls: ['./header.component.css']
 })
 export class HeaderComponent {
-  
+  Employeedata: any;
   user: any;
   userType = '';
 
   constructor(private auth: RestService, private _router: Router) {
-    this.user = this.auth.getUser();
-    this.userType = this.auth.getUserType() || '';
+
+    const token = localStorage.getItem('token');
+    if (token) {
+      this.Employeedata = jwtDecode(token);
+    }
+
+    // this.user = this.auth.getUser();
+    // this.userType = this.auth.getUserType() || '';
   }
 
   get userName(): string {

@@ -20,8 +20,11 @@ export class RestService {
 
   private socket!: Socket;
 
-
   constructor(private _http: HttpClient, private _router: Router, private _state: StateService) { }
+
+  Login(data: any) {
+    return this._http.post(this.apiurl + '/login', data);
+  }
 
   Addemployeebyteam(data: any) {
     this._state.CheckToken();
@@ -107,18 +110,12 @@ export class RestService {
 
   // Admin Login
   AdminLogin(data: any) {
-    return this._http.post<LoginResponse>(
-      `${this.apiurl}/Admin_login`,
-      data
-    );
+    return this._http.post<LoginResponse>( `${this.apiurl}/Admin_login`,data);
   }
 
   // Employee Login
   EmployeeLogin(data: any) {
-    return this._http.post<LoginResponse>(
-      `${this.apiurl}/Emplogin`,
-      data
-    );
+    return this._http.post<LoginResponse>( `${this.apiurl}/Emplogin`,data);
   }
 
   // Save Login Details
@@ -127,7 +124,6 @@ export class RestService {
     localStorage.setItem('token', token);
     localStorage.setItem('userType', userType);
     localStorage.setItem('user', JSON.stringify(decoded));
-
   }
 
   getToken(): string | null {
@@ -173,7 +169,7 @@ export class RestService {
     return this._http.get(this.apiurl + '/AllProjects', { headers: headers });
   }
 
-  ProjectbyId(Project_id:any) {
+  ProjectbyId(Project_id: any) {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.get(this.apiurl + '/projectbyid/' + Project_id, { headers: headers });

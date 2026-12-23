@@ -3,49 +3,36 @@
   <div class="login-card">
 
     <div class="text-center mb-4">
-
       <div class="logo-icon">
         <i class="bi bi-layers"></i>
       </div>
-
       <h3>FourthDM CRM</h3>
-
       <p class="text-muted">
         Welcome back! Please login to continue.
       </p>
-
     </div>
 
     <div class="login-tabs">
-
       <button
         type="button"
         [class.active]="userType === 'Admin'"
         (click)="changeUserType('Admin')">
-
         <i class="bi bi-shield-lock"></i>
         Admin
-
       </button>
 
       <button
         type="button"
         [class.active]="userType === 'Employee'"
         (click)="changeUserType('Employee')">
-
         <i class="bi bi-person"></i>
         Employee
-
       </button>
-
     </div>
 
     <form [formGroup]="loginForm" (ngSubmit)="login()">
-
       <div class="mb-3">
-
         <label>Email Address</label>
-
         <input
           type="email"
           class="form-control"
@@ -55,31 +42,22 @@
         <small class="text-danger"
           *ngIf="loginForm.get('email')?.touched &&
           loginForm.get('email')?.invalid">
-
           Enter a valid email address.
-
         </small>
-
       </div>
 
       <div class="mb-4">
-
         <label>Password</label>
-
         <input
           type="password"
           class="form-control"
           placeholder="Enter your password"
           formControlName="password">
-
         <small class="text-danger"
           *ngIf="loginForm.get('password')?.touched &&
           loginForm.get('password')?.invalid">
-
           Password is required.
-
         </small>
-
       </div>
 
       <button
@@ -96,7 +74,6 @@
         </span>
 
       </button>
-
     </form>
 
     <div class="text-center mt-4">
@@ -106,5 +83,4 @@
     </div>
 
   </div>
-
 </div>

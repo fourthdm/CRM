@@ -160,11 +160,9 @@
 }
 
 @media(max-width: 575px) {
-
   .page-title {
     align-items: flex-start;
     flex-direction: column;
     gap: 10px;
   }
-
 }

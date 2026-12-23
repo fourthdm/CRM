@@ -15,6 +15,7 @@ export class TaskComponent implements OnInit {
   AllTask: any[] = [];
   AllTeams: any[] = [];
   employees: any[] = [];
+  projects: any[] = [];
 
   TaskForm: FormGroup;
 
@@ -22,6 +23,7 @@ export class TaskComponent implements OnInit {
 
   constructor(private _rest: RestService, private fb: FormBuilder) {
     this.TaskForm = this.fb.group({
+      Project_Name: new FormControl(''),
       TaskName: new FormControl(''),
       TaskBrief: new FormControl(''),
       Attachfile: new FormControl(''),
@@ -36,7 +38,18 @@ export class TaskComponent implements OnInit {
     this.getteams();
     this.gettask();
     this.getEmployee();
+    this.Getallprojects();
   }
+
+  Getallprojects() {
+    this._rest.AllProjects().subscribe((data: any) => {
+      console.log(data);
+      this.projects = data.data;
+    }, (err: any) => {
+      console.log(err);
+    })
+  }
+
 
   getteams() {
     this._rest.AllTeams().subscribe((data: any) => {

@@ -15,10 +15,8 @@ export class AdminloginComponent {
   loading = false;
 
   loginForm = this.fb.group({
-
     email: ['', [Validators.required, Validators.email]],
     password: ['', Validators.required]
-
   });
 
   constructor(
@@ -28,11 +26,8 @@ export class AdminloginComponent {
   ) { }
 
   changeUserType(type: string) {
-
     this.userType = type;
-
     this.loginForm.reset();
-
   }
 
   login() {

@@ -12,12 +12,13 @@ import { TaskComponent } from './pages/task/task.component';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 import { ProjectComponent } from './pages/project/project.component';
 import { ViewprojectComponent } from './views/viewproject/viewproject.component';
+import { EmploginComponent } from './common/emplogin/emplogin.component';
 
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
-  { path: 'login', component: AdminloginComponent },
+  { path: 'login', component: EmploginComponent },
 
   {
     path: 'home',

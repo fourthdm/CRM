@@ -1,1 +1,113 @@
-<p>emplogin works!</p>
+<div class="login-wrapper">
+
+  <div class="login-card">
+
+    <div class="text-center mb-4">
+      <div class="logo-icon">
+        <i class="bi bi-layers"></i>
+      </div>
+      <h3>FourthDM CRM</h3>
+      <p class="text-muted">
+        Welcome back! Please login to continue.
+      </p>
+    </div>
+
+    <!-- <div class="login-tabs">
+      <button
+        type="button"
+        [class.active]="userType === 'Admin'"
+        (click)="changeUserType('Admin')">
+        <i class="bi bi-shield-lock"></i>
+        Admin
+      </button>
+
+      <button
+        type="button"
+        [class.active]="userType === 'Employee'"
+        (click)="changeUserType('Employee')">
+        <i class="bi bi-person"></i>
+        Employee
+      </button>
+    </div> -->
+
+
+
+    
+       <div class="login-card">
+                    <h2>Welcome Back!</h2>
+                    <p class="subtitle">Sign in to continue</p>
+
+                    <form [formGroup]="Loginform" (ngSubmit)="login()">
+
+                        <br>
+                        <div class="col-md-12">
+                            <label for="emp_email"> Email Address :</label>
+                            <input type="text" class="form-control" id="emp_email" autocomplete="emp_email"
+                                formControlName="emp_email" value="" placeholder="Enter emp_email" required>
+                            <div class="valid-feedback">
+                                Your Name
+                            </div>
+                        </div><br>
+
+                        <div class="col-md-12">
+                            <label for="password">password :</label>
+                            <div class="input-group mb-3">
+                                <input [type]="liked ? 'text' : 'password'" type="password" class="form-control"
+                                    id="validationCustom03" id="password" formControlName="password"
+                                    placeholder="Enter password" required>
+                                <button class="btn btn-light" type="button" [ngClass]="{
+                                                        'fa-eye-slash': !liked,
+                                                        'fa-eye': liked }" (click)="Show()" id="button-addon2"><i
+                                        class="fa-solid fa-eye-slash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-outline-primary btn-lg">
+                                Log in</button>
+                        </div>
+                    </form>
+                </div>
+
+    <!-- <form [formGroup]="Loginform" (ngSubmit)="login()">
+      <div class="mb-3">
+        <label>Email Address</label>
+        <input
+          type="email"
+          class="form-control"
+          placeholder="Enter your email"
+          formControlName="email">
+
+        <small class="text-danger"
+          *ngIf="Loginform.get('email')?.touched &&
+          Loginform.get('email')?.invalid">
+          Enter a valid email address.
+        </small>
+      </div>
+
+      <div class="mb-4">
+        <label>password</label>
+        <input
+          type="password"
+          class="form-control"
+          placeholder="Enter your password"
+          formControlName="password">
+        <small class="text-danger"
+          *ngIf="Loginform.get('password')?.touched &&
+          Loginform.get('password')?.invalid">
+          password is required.
+        </small>
+      </div>
+
+   
+    </form> -->
+
+    <div class="text-center mt-4">
+      <small class="text-muted">
+        © 2026 FourthDM CRM. All Rights Reserved.
+      </small>
+    </div>
+
+  </div>
+</div>

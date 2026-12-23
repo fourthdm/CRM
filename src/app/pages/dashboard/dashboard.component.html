@@ -1,22 +1,18 @@
 <div class="dashboard-page">
-
   <div class="page-title">
-
     <div>
       <h4>Dashboard Overview</h4>
       <p>
-        Welcome back, {{welcomeName}}!
+        Welcome back, {{Employeedata.emp_name}}!
         Here's what's happening in your workspace.
       </p>
     </div>
-
     <div>
       <span class="date-label">
         <i class="bi bi-calendar3"></i>
         CRM Workspace
       </span>
     </div>
-
   </div>
 
   <div class="row g-4 mb-4">
@@ -53,7 +49,7 @@
           <h3 *ngFor="let i of TotalProject">{{i.totalproject}}</h3>
           <small>Number of Projects</small>
         </div>
-        <div class="stat-icon" [ngClass]="item.color2"> <i class="bi" [ngClass]="item.icon2"></i>
+        <div class="stat-icon" [ngClass]="item.color5"> <i class="bi" [ngClass]="item.icon5"></i>
         </div>
       </div>
     </div>
@@ -70,7 +66,7 @@
       </div>
     </div>
 
-    <!-- <div class="col-xl-3 col-md-6" *ngFor="let item of statistics">
+    <div class="col-xl-3 col-md-6" *ngFor="let item of statistics">
       <div class="stat-card">
         <div class="stat-content">
           <p>Completed Tasks</p>
@@ -80,7 +76,7 @@
         <div class="stat-icon" [ngClass]="item.color4"> <i class="bi" [ngClass]="item.icon4"></i>
         </div>
       </div>
-    </div> -->
+    </div>
 
   </div>
 
@@ -99,38 +95,73 @@
           </button>
         </div>
 
-            <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead>
-                    <tr class="table-primary">
-                        <th scope="col"> <b>Sr.No. </b> </th>
-                        <th scope="col"> <b>Id </b> </th>
-                        <th scope="col"> <b>Project Name </b> </th>
-                        <th scope="col"> <b>Project Type </b> </th>
-                        <th scope="col"> <b>Project Details </b> </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let e of projects , let i =index">
-                        <td>{{i+1}}</td>
-                        <td>{{e.Project_code }}</td>
-                        <td>{{e.Project_Name}}</td>
-                        <td>{{e.Project_Type}}</td>
-                        <td><button class="btn btn-success" [routerLink]="['/home/viewprojects', e.Project_id]">Project Details</button></td>
-                    </tr>
-                    <div class="text-center">
-                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
-                    </div>
-                </tbody>
-            </table>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr class="table-primary">
+                <th scope="col"> Sr No.  </th>
+                <th scope="col"> Id  </th>
+                <th scope="col"> Project Name  </th>
+                <th scope="col"> Project Type  </th>
+                <th scope="col"> Project Details  </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of projects , let i =index">
+                <td>{{i+1}}</td>
+                <td>{{e.Project_code }}</td>
+                <td>{{e.Project_Name}}</td>
+                <td>{{e.Project_Type}}</td>
+                <td><button class="btn btn-success" [routerLink]="['/home/viewprojects', e.Project_id]" title="View Projects Details.">Project
+                    Details</button></td>
+              </tr>
+              <div class="text-center">
+                <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+              </div>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-heading">
+          <div>
+            <h5>Tasks Overview</h5>
+            <p>List of Task which is assign to you.</p>
+          </div>
+          <button class="btn btn-light btn-sm">
+            <i class="bi bi-three-dots"></i>
+          </button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr class="table-primary">
+                <th scope="col"> Sr No.  </th>
+                <th scope="col"> Task Name  </th>
+                <th scope="col"> Task Brief  </th>
+                <th scope="col"> Assign By </th>
+                <th scope="col"> Action </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let e of Alltasks , let i =index">
+                <td>{{i+1}}</td>
+                <td>{{e.TaskName }}</td>
+                <td>{{e.TaskBrief}}</td>
+                <td>{{e.AssignedBy}}</td>
+                <td><button class="btn btn-success" [routerLink]="['/home/employeeTask']" title="View All Tasks.">Task Details</button></td>
+              </tr>
+              <!-- <div class="text-center">
+                <pagination-controls (pageChange)=" pro = $event "></pagination-controls>
+              </div> -->
+            </tbody>
+          </table>
         </div>
 
         <div class="empty-state">
           <i class="bi bi-bar-chart-line"></i>
           <h6 [routerLink]="['/home/employeeTask']">Task Analytics</h6>
           <p>
-            Task statistics and performance charts
-            will appear here.
+            Task statistics and performance charts will appear here.
           </p>
         </div>
       </div>
@@ -145,13 +176,19 @@
           </div>
         </div>
         <div class="quick-actions">
-          <a routerLink="/home/employee">
+          <a routerLink="/home/project" *ngIf="isadmin">
+            <i class="bi bi-list-ol"></i>
+            <span>Manage Projects</span>
+            <i class="bi bi-chevron-right ms-auto"></i>
+          </a>
+
+          <a routerLink="/home/employee" *ngIf="isadmin">
             <i class="bi bi-person-plus"></i>
             <span>View Employees</span>
             <i class="bi bi-chevron-right ms-auto"></i>
           </a>
 
-          <a routerLink="/home/team">
+          <a routerLink="/home/team" *ngIf="isadmin">
             <i class="bi bi-people"></i>
             <span>Manage Teams</span>
             <i class="bi bi-chevron-right ms-auto"></i>
@@ -195,6 +232,5 @@
       </p>
     </div>
   </div> -->
-
 
 </div>

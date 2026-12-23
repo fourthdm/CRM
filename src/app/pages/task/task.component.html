@@ -7,40 +7,50 @@
                 <div class="row">
 
                     <div class="col-md-6">
-                        <label for="TaskName">Task Name</label><br>
+                        <label for="Project_Name">Project Name :</label><br>
+                        <select formControlName="Project_Name" id="Project_Name">
+                            <option *ngFor="let p of projects" [value]="p.Project_Name">
+                                {{p.Project_Name }}
+                            </option>
+                        </select>
+
+                    </div> <br><br>
+
+                    <div class="col-md-6">
+                        <label for="TaskName">Task Name :</label><br>
                         <input type="text" formControlName="TaskName">
                     </div> <br><br>
-
+                    <br>
                     <div class="col-md-6">
-                        <label for="TaskBrief">Task Brief</label><br>
-                    <input type="text" formControlName="TaskBrief">
+                        <label for="TaskBrief">Task Brief :</label><br>
+                        <input type="text" formControlName="TaskBrief">
                     </div> <br><br>
-
+                    <br>
                     <div class="col-md-6">
-                        <label for="Attachfile">Input Data </label><br>
+                        <label for="Attachfile">Input Data :</label><br>
                         <input type="file" (change)="onFileSelected($event)" formControlName="Attachfile">
                     </div> <br><br>
-
+                    <br>
                     <div class="col-md-6">
-                        <label for="TeamName">Team Name</label><br>
+                        <label for="TeamName">Team Name :</label><br>
                         <select formControlName="TeamName" id="TeamName">
                             <option *ngFor="let emp of AllTeams" [value]="emp.TeamName">
                                 {{emp.TeamName }}
                             </option>
                         </select>
                     </div> <br><br>
-
+<br>
                     <div class="col-md-6">
-                        <label for="AssignTo">Assign To </label><br>
+                        <label for="AssignTo">Assign To :</label><br>
                         <select formControlName="AssignTo" id="AssignTo">
                             <option *ngFor="let emp of employees" [value]="emp.emp_name">
                                 {{emp.emp_name }}
                             </option>
                         </select>
                     </div> <br><br>
-
+<br>
                     <div class="col-md-6">
-                        <label for="AssignedBy">Assigned By</label><br>
+                        <label for="AssignedBy">Assigned By :</label><br>
                         <select formControlName="AssignedBy" id="AssignedBy">
                             <option *ngFor="let emp of employees" [value]="emp.emp_name">
                                 {{emp.emp_name }}
@@ -48,12 +58,21 @@
                         </select>
                         <!-- <input type="text" formControlName="AssignedBy"> -->
                     </div> <br><br>
-
-                    <div class="col-md-6">
-                        <label for="Task_Status">Task Status</label> <br>
-                        <input type="text" formControlName="Task_Status">
-                    </div> <br><br>
 <br>
+                    <div class="col-md-6">
+                        <label for="Task_Status">Task Status :</label> <br>
+                        <select formControlName="Task_Status" id="Task_Status" required style="width: 100%;">
+                            <option value="Assign">Assign</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="On Hold">On Hold</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Active">Active</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+
+                        <!-- <input type="text" formControlName="Task_Status"> -->
+                    </div> <br><br>
+                    <br>
                     <div class="text-center">
                         <button class="btn btn-success" type="submit"> Submit</button>
                     </div>
@@ -62,9 +81,7 @@
             </form>
         </div>
     </div>
-
     <br><br>
-
 
     <br><br>
     <div class="card-body">
