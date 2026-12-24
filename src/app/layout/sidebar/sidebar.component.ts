@@ -139,7 +139,7 @@ export class SidebarComponent {
         name: 'Team Management',
         icon: 'bi-diagram-3',
         route: '/home/team',
-        show: this.isauthor
+        show: this.canManageEmployees
       },
 
       {

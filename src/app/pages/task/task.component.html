@@ -39,7 +39,7 @@
                             </option>
                         </select>
                     </div> <br><br>
-<br>
+                    <br>
                     <div class="col-md-6">
                         <label for="AssignTo">Assign To :</label><br>
                         <select formControlName="AssignTo" id="AssignTo">
@@ -48,7 +48,7 @@
                             </option>
                         </select>
                     </div> <br><br>
-<br>
+                    <br>
                     <div class="col-md-6">
                         <label for="AssignedBy">Assigned By :</label><br>
                         <select formControlName="AssignedBy" id="AssignedBy">
@@ -58,7 +58,7 @@
                         </select>
                         <!-- <input type="text" formControlName="AssignedBy"> -->
                     </div> <br><br>
-<br>
+                    <br>
                     <div class="col-md-6">
                         <label for="Task_Status">Task Status :</label> <br>
                         <select formControlName="Task_Status" id="Task_Status" required style="width: 100%;">
@@ -90,6 +90,7 @@
                 <thead>
                     <tr class="table-primary">
                         <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Project Name </b> </th>
                         <th scope="col"> <b>Task Name </b> </th>
                         <th scope="col"> <b>Task Brief </b> </th>
                         <th scope="col"> <b>Attachfile</b> </th>
@@ -105,6 +106,7 @@
                 <tbody>
                     <tr *ngFor="let e of AllTask , let i =index">
                         <td>{{i+1}}</td>
+                        <td>{{e.Project_Name}}</td>
                         <td>{{e.TaskName}}</td>
                         <td>{{e.TaskBrief}}</td>
                         <td>{{e.Attachfile}}</td>

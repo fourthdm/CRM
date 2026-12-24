@@ -25,6 +25,7 @@ import { AuthInterceptor } from './core/interceptors/auth.interceptor';
 import { EmployeetaskComponent } from './pages/employeetask/employeetask.component';
 import { ProjectComponent } from './pages/project/project.component';
 import { ViewprojectComponent } from './views/viewproject/viewproject.component';
+import { TaskmanageComponent } from './pages/taskmanage/taskmanage.component';
 @NgModule({
   declarations: [
     AppComponent,
@@ -45,6 +46,7 @@ import { ViewprojectComponent } from './views/viewproject/viewproject.component'
     EmployeetaskComponent,
     ProjectComponent,
     ViewprojectComponent,
+    TaskmanageComponent,
   ],
   imports: [
     BrowserModule,

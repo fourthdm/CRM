@@ -114,7 +114,5 @@ export class TaskComponent implements OnInit {
         alert('❌ Error while adding Task: ' + (err.error?.message || err.message));
       }
     });
-
   }
-
 }

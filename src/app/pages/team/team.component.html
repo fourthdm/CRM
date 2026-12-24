@@ -22,9 +22,6 @@
                         <td>{{e.team_id }}</td>
                         <td>{{e.TeamName}}</td>
                     </tr>
-                    <div class="text-center">
-                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
-                    </div>
                 </tbody>
             </table>
         </div>
@@ -39,8 +36,8 @@
 
     <div class="col-md-6">
         <label for="team_id"> <b>Select Team Name.</b> <br>
-            <select name="team_id" id="team_id" [(ngModel)]="team_id" class="form-select"
-                placeholder="Select Team Name" aria-label="Multiple select example">
+            <select name="team_id" id="team_id" [(ngModel)]="team_id" class="form-select" placeholder="Select Team Name"
+                aria-label="Multiple select example">
                 <option *ngFor="let b of AllTeams" [value]="b.team_id">
                     {{b.TeamName}}</option>
             </select>
@@ -49,8 +46,7 @@
         <button class="btn btn-secondary" (click)="getAllTeamMembers()" title="Reset a Data"><i
                 class="fa-solid fa-arrows-rotate"></i></button><br>
     </div>
-
-<br><br>
+    <br><br>
 
     <div class="card-body">
         <div class="table-responsive">
@@ -72,14 +68,11 @@
                         <td>{{e.Team_Designation}}</td>
                         <td>{{e.emp_name}}</td>
                     </tr>
-                    <div class="text-center">
-                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
-                    </div>
+                  
                 </tbody>
             </table>
         </div>
     </div>
-
 
     <!-- Modal For Add Admin -->
     <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -103,8 +96,6 @@
             </div>
         </div>
     </div>
-
-
 
     <!-- Modal For Create a Team Member -->
     <div class="modal fade" id="exampleModalMember" tabindex="-1" aria-labelledby="exampleModalLabel"
@@ -142,6 +133,7 @@
                             <select class="form-select" formControlName="designation" id="designation">
                                 <option value="">Select Team Designation </option>
                                 <option value="Manager">Manager</option>
+                                <option value="Sales Manager">Sales Manager</option>
                                 <option value="HR">HR</option>
                                 <option value="Team Leader">Team Leader</option>
                                 <option value="Full-Stack-Developer">Full-Stack-Developer</option>
@@ -158,7 +150,6 @@
                             Add Team Member
                         </button>
                     </form>
-
                 </div>
             </div>
         </div>
