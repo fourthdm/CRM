@@ -31,9 +31,9 @@ const routes: Routes = [
       { path: 'project', component: ProjectComponent },
       { path: 'tasks', component: TaskComponent },
       { path: 'chat', component: ChatComponent },
-      { path: 'employeeTask', component: EmployeetaskComponent },
-      { path:'taskmanage',component:TaskmanageComponent},
-      { path: 'viewprojects/:Project_id', component:ViewprojectComponent},
+      { path: 'taskdetails/:Task_id', component: EmployeetaskComponent },
+      { path: 'taskmanage', component: TaskmanageComponent },
+      { path: 'viewprojects/:Project_id', component: ViewprojectComponent },
       { path: '**', redirectTo: 'dashboard' }
     ]
   },

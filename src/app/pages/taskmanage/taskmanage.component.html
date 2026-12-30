@@ -1,1 +1,185 @@
-<p>taskmanage works!</p>
+<div class="container-fluid">
+    <br><br>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="card">
+                <div class="card-body">
+                    <h2>Assign a Task </h2> <br>
+                    <form [formGroup]="TaskForm" (ngSubmit)="OnSubmitTask()">
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <label for="Project_Name">Project Name :</label><br>
+                                <select formControlName="Project_Name" id="Project_Name">
+                                    <option *ngFor="let p of projects" [value]="p.Project_Name">
+                                        {{p.Project_Name }}
+                                    </option>
+                                </select>
+                            </div> <br><br>
+
+                            <div class="col-md-6">
+                                <label for="TaskName">Task Name :</label><br>
+                                <input type="text" formControlName="TaskName">
+                            </div> <br><br>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="TaskBrief">Task Brief :</label><br>
+                                <input type="text" formControlName="TaskBrief">
+                            </div> <br><br>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="Attachfile">Input Data :</label><br>
+                                <input type="file" (change)="onFileSelected($event)" formControlName="Attachfile">
+                            </div> <br><br>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="TeamName">Team Name :</label><br>
+                                <select formControlName="TeamName" id="TeamName">
+                                    <option *ngFor="let emp of AllTeams" [value]="emp.TeamName">
+                                        {{emp.TeamName }}
+                                    </option>
+                                </select>
+                            </div> <br><br>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="AssignTo">Assign To :</label><br>
+                                <select formControlName="AssignTo" id="AssignTo">
+                                    <option *ngFor="let emp of employees" [value]="emp.emp_name">
+                                        {{emp.emp_name }}
+                                    </option>
+                                </select>
+                            </div> <br><br>
+                            <br>
+
+                            <div class="col-md-6">
+                                <label for="AssignedBy">Assigned By :</label><br>
+                                <select formControlName="AssignedBy" id="AssignedBy">
+                                    <option *ngFor="let emp of employees" [value]="emp.emp_name">
+                                        {{emp.emp_name }}
+                                    </option>
+                                </select>
+                            </div> <br><br>
+                            <br>
+                            <div class="col-md-6">
+                                <label for="Task_Status">Task Status :</label> <br>
+                                <select formControlName="Task_Status" id="Task_Status" required style="width: 100%;">
+                                    <option value="Assign">Assign</option>
+                                    <option value="In Progress">In Progress</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Completed">Completed</option>
+                                </select>
+
+                            </div> <br><br>
+                            <br>
+                            <div class="text-center">
+                                <button class="btn btn-success" type="submit"> Submit</button>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <br><br>
+        </div>
+        <br><br>
+
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Task ID</th>
+                                    <th>Task Name</th>
+                                    <th>Task Brief</th>
+                                    <th>Team</th>
+                                    <th>Assigned Date</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr *ngFor="let task of tasks">
+                                    <td>{{task.Task_id}}</td>
+                                    <td>{{task.TaskName}}</td>
+                                    <td>{{task.TaskBrief}}</td>
+                                    <td>{{task.TeamName}}</td>
+                                    <td>{{task.Added_date | date:'dd-MM-yyyy'}}</td>
+
+                                    <td>
+                                        <select class="form-select" [(ngModel)]="task.Task_Status">
+                                            <option *ngFor="let status of statuses" [value]="status">
+                                                {{status}}
+                                            </option>
+                                        </select>
+                                    </td>
+
+                                    <td>
+                                        <button class="btn btn-success btn-sm" (click)="updateTaskStatus(task)">
+                                            Update </button>
+                                    </td>
+                                </tr>
+                                <tr *ngIf="tasks.length === 0 && !loading">
+                                    <td colspan="9" class="text-center">
+                                        No tasks assigned to you.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <br><br>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="table-primary">
+                        <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Project Name </b> </th>
+                        <th scope="col"> <b>Task Name </b> </th>
+                        <th scope="col"> <b>Task Brief </b> </th>
+                        <th scope="col"> <b>Attachfile</b> </th>
+                        <th scope="col"> <b>Team Name</b> </th>
+                        <th scope="col"> <b>AssignTo</b> </th>
+                        <th scope="col"> <b>AssignedBy</b> </th>
+                        <th scope="col"> <b>Task Status</b> </th>
+                        <th scope="col"> <b>Added Date</b> </th>
+                        <th scope="col"> <b>Updated Date</b> </th>
+                        <th scope="col"> <b>Completed Date</b> </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let e of tasks , let i =index">
+                        <td>{{i+1}}</td>
+                        <td>{{e.Project_Name}}</td>
+                        <td>{{e.TaskName}}</td>
+                        <td>{{e.TaskBrief}}</td>
+                        <td>{{e.Attachfile}}</td>
+                        <td>{{e.TeamName}}</td>
+                        <td>{{e.AssignTo}}</td>
+                        <td>{{e.AssignedBy}}</td>
+                        <td>{{e.Task_Status}}</td>
+                        <td>{{e.Added_date | date}}</td>
+                        <td>{{e.Updated_date | date}}</td>
+                        <td>{{e.Completed_date | date}}</td>
+                    </tr>
+                    <div class="text-center">
+                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

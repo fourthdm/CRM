@@ -148,7 +148,7 @@
                 <td>{{e.TaskName }}</td>
                 <td>{{e.TaskBrief}}</td>
                 <td>{{e.AssignedBy}}</td>
-                <td><button class="btn btn-success" [routerLink]="['/home/employeeTask']" title="View All Tasks.">Task Details</button></td>
+                <td><button class="btn btn-success" [routerLink]="['/home/taskdetails',e.Task_id]" title="View All Tasks.">Task Details</button></td>
               </tr>
               <!-- <div class="text-center">
                 <pagination-controls (pageChange)=" pro = $event "></pagination-controls>
@@ -157,13 +157,14 @@
           </table>
         </div>
 
-        <div class="empty-state">
+        <!-- <div class="empty-state">
           <i class="bi bi-bar-chart-line"></i>
-          <h6 [routerLink]="['/home/employeeTask']">Task Analytics</h6>
+          <h6 [routerLink]="['/home/taskdetails']">Task Analytics</h6>
           <p>
             Task statistics and performance charts will appear here.
           </p>
-        </div>
+        </div> -->
+
       </div>
     </div>
 
@@ -194,7 +195,7 @@
             <i class="bi bi-chevron-right ms-auto"></i>
           </a>
 
-          <a routerLink="/home/tasks">
+          <a routerLink="/home/taskmanage">
             <i class="bi bi-clipboard-check"></i>
             <span>Manage Tasks</span>
             <i class="bi bi-chevron-right ms-auto"></i>
@@ -210,27 +211,5 @@
       </div>
     </div>
   </div>
-
-  <!-- Recent Activity -->
-  <!-- <div class="dashboard-card mt-4">
-    <div class="card-heading">
-      <div>
-        <h5>Recent Activities</h5>
-        <p>Latest updates from your CRM workspace</p>
-      </div>
-      <button class="btn btn-outline-primary btn-sm">
-        View All
-      </button>
-    </div>
-
-    <div class="empty-state">
-      <i class="bi bi-inbox"></i>
-      <h6>No Recent Activities</h6>
-      <p>
-        Recent employee and task activities
-        will be displayed here.
-      </p>
-    </div>
-  </div> -->
 
 </div>

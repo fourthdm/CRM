@@ -1,57 +1,91 @@
 <div class="container">
   <div class="container-fluid mt-4">
     <div class="d-flex justify-content-between mb-4">
-      <h4>My Assigned Tasks</h4>
-      <button class="btn btn-outline-primary" (click)="getEmployeeTasks()">
+      <h4>Tasks Details</h4>
+      <!-- <button class="btn btn-outline-primary" (click)="getEmployeeTasks()">
         Refresh
-      </button>
+      </button> -->
     </div>
 
-    <div class="card shadow-sm">
-      <div class="card-body">
-        <div class="table-responsive">
-          <table class="table table-bordered table-hover">
-            <thead class="table-light">
-              <tr>
-                <th>Task ID</th>
-                <th>Task Name</th>
-                <th>Task Brief</th>
-                <th>Team</th>
-                <th>Assigned By</th>
-                <th>Assigned Date</th>
-                <th>Attachment</th>
-                <th>Status</th>
-                <th>Action</th>
-              </tr>
-            </thead>
+    <div class="card mb-4 shadow-sm" *ngFor="let p of tasks">
 
-            <tbody>
-              <tr *ngFor="let task of tasks">
-                <td>{{task.Task_id}}</td>
-                <td>{{task.TaskName}}</td>
-                <td>{{task.TaskBrief}}</td>
-                <td>{{task.TeamName}}</td>
-                <td>{{task.AssignedBy}}</td>
-                <td>{{task.Added_date | date:'dd-MM-yyyy'}}</td>
-                <td>
-                  <select class="form-select" [(ngModel)]="task.Task_Status">
-                    <option *ngFor="let status of statuses" [value]="status">
-                      {{status}}
-                    </option>
-                  </select>
-                </td>
-                <td><button class="btn btn-success btn-sm" (click)="updateTaskStatus(task)">
-                    Update </button></td>
-              </tr>
-              <tr *ngIf="tasks.length === 0 && !loading">
-                <td colspan="9" class="text-center">
-                  No tasks assigned to you.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+      <div class="card-body">
+
+        <div class="row mb-3">
+          <div class="col-md-6">
+            <b>Assigned By:</b> {{p.AssignedBy}}
+            <!-- <b>Deadline:</b> {{p.Deadline | date:'dd-MM-yyyy'}} -->
+          </div>
+
+          <div class="col-md-6 text-md-end">
+            <b>Added Date:</b> {{p.Added_date | date:'dd-MM-yyyy'}}
+          </div>
         </div>
+
+        <hr>
+
+        <p><b>Task ID:</b> {{p.Task_id}}</p>
+        <p><b>Task Name:</b> {{p.TaskName}}</p>
+        <p><b>Task Brief:</b> {{p.TaskBrief}}</p>
+        <p><b>Team Name:</b> {{p.TeamName}}</p>
+        <p><b>Assigned To:</b> {{p.AssignTo}}</p>
+        <p><b>Assigned By:</b> {{p.AssignedBy}}</p>
+
+        <p><b>Updated Date:</b> {{p.Updated_date | date:'dd-MM-yyyy'}}</p>
+        <p><b>Completed Date:</b> {{p.Completed_date | date:'dd-MM-yyyy'}}</p>
+        <p><b>Assigned Date:</b> {{p.Added_date | date:'dd-MM-yyyy'}}</p>
+        <p><b>Status:</b> {{p.Task_Status || p.Status}}</p>
+
       </div>
     </div>
   </div>
+
+
+  <!-- <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Task ID</th>
+              <th>Task Name</th>
+              <th>Task Brief</th>
+              <th>Team</th>
+              <th>Assigned By</th>
+              <th>Assigned Date</th>
+              <th>Attachment</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let task of tasks">
+              <td>{{task.Task_id}}</td>
+              <td>{{task.TaskName}}</td>
+              <td>{{task.TaskBrief}}</td>
+              <td>{{task.TeamName}}</td>
+              <td>{{task.AssignedBy}}</td>
+              <td>{{task.Added_date | date:'dd-MM-yyyy'}}</td>
+
+              <td>
+                <select class="form-select" [(ngModel)]="task.Task_Status">
+                  <option *ngFor="let status of statuses" [value]="status">
+                    {{status}}
+                  </option>
+                </select>
+              </td>
+
+            </tr>
+            <tr *ngIf="tasks.length === 0 && !loading">
+              <td colspan="9" class="text-center">
+                No tasks assigned to you.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div> -->
+
 </div>
