@@ -26,6 +26,8 @@ import { EmployeetaskComponent } from './pages/employeetask/employeetask.compone
 import { ProjectComponent } from './pages/project/project.component';
 import { ViewprojectComponent } from './views/viewproject/viewproject.component';
 import { TaskmanageComponent } from './pages/taskmanage/taskmanage.component';
+import { NgxPaginationModule } from 'ngx-pagination';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -64,8 +66,7 @@ import { TaskmanageComponent } from './pages/taskmanage/taskmanage.component';
       }
     ),
     BrowserAnimationsModule,
-    
-
+    NgxPaginationModule
   ],
   providers: [{
     provide:HTTP_INTERCEPTORS,

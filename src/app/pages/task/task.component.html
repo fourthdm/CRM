@@ -7,14 +7,22 @@
                 <div class="row">
 
                     <div class="col-md-6">
+                        <label for="Project_code">Project Code :</label><br>
+                        <select formControlName="Project_code" id="Project_code">
+                            <option *ngFor="let p of projects" [value]="p.Project_code">
+                                {{p.Project_Name }}
+                            </option>
+                        </select>
+                    </div> <br><br>
+                    <br>
+                    <div class="col-md-6">
                         <label for="Project_Name">Project Name :</label><br>
                         <select formControlName="Project_Name" id="Project_Name">
                             <option *ngFor="let p of projects" [value]="p.Project_Name">
                                 {{p.Project_Name }}
                             </option>
                         </select>
-
-                    </div> <br><br>
+                    </div> <br><br><br>
 
                     <div class="col-md-6">
                         <label for="TaskName">Task Name :</label><br>
@@ -56,7 +64,6 @@
                                 {{emp.emp_name }}
                             </option>
                         </select>
-                        <!-- <input type="text" formControlName="AssignedBy"> -->
                     </div> <br><br>
                     <br>
                     <div class="col-md-6">
@@ -69,8 +76,6 @@
                             <option value="Active">Active</option>
                             <option value="Completed">Completed</option>
                         </select>
-
-                        <!-- <input type="text" formControlName="Task_Status"> -->
                     </div> <br><br>
                     <br>
                     <div class="text-center">
@@ -84,12 +89,29 @@
     <br><br>
 
     <br><br>
+    <div class="row">
+        <div class="col-md-6">
+            <label for="Project_code"> <b>Select Project Code.</b> <br>
+                <select name="Project_code" id="Project_code" [(ngModel)]="Project_code" class="form-select"
+                    placeholder="Select Project code" aria-label="Multiple select example">
+                    <option *ngFor="let b of projects" [value]="b.Project_code">
+                        {{b.Project_code}}</option>
+                </select>
+            </label>
+            <button style="margin-left: 3%;" class="btn btn-success" (click)="FindaTasksbyProjectCode()">Search</button>
+            <button class="btn btn-secondary" (click)="gettask()" title="Reset a Data"><i
+                    class="fa-solid fa-arrows-rotate"></i></button><br>
+        </div>
+    </div>
+    <br><br>
+
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-bordered">
                 <thead>
                     <tr class="table-primary">
                         <th scope="col"> <b>Sr.No. </b> </th>
+                        <th scope="col"> <b>Project Code </b> </th>
                         <th scope="col"> <b>Project Name </b> </th>
                         <th scope="col"> <b>Task Name </b> </th>
                         <th scope="col"> <b>Task Brief </b> </th>
@@ -104,8 +126,9 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr *ngFor="let e of AllTask , let i =index">
+                    <tr *ngFor="let e of AllTask |paginate:{itemsPerPage :5, currentPage:pro}, let i =index">
                         <td>{{i+1}}</td>
+                        <td>{{e.Project_code}}</td>
                         <td>{{e.Project_Name}}</td>
                         <td>{{e.TaskName}}</td>
                         <td>{{e.TaskBrief}}</td>
@@ -118,12 +141,11 @@
                         <td>{{e.Updated_date | date}}</td>
                         <td>{{e.Completed_date | date}}</td>
                     </tr>
-                    <div class="text-center">
-                        <!-- <pagination-controls (pageChange)=" pro = $event "></pagination-controls> -->
-                    </div>
                 </tbody>
             </table>
+            <div class="text-center">
+                <pagination-controls (pageChange)=" pro = $event "></pagination-controls>
+            </div>
         </div>
     </div>
-
 </div>

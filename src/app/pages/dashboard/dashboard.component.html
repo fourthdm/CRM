@@ -83,7 +83,7 @@
   <!-- Main Dashboard -->
 
   <div class="row g-4">
-    <div class="col-xl-8">
+    <div class="col-xl-9">
       <div class="dashboard-card">
         <div class="card-heading">
           <div>
@@ -99,11 +99,11 @@
           <table class="table table-bordered">
             <thead>
               <tr class="table-primary">
-                <th scope="col"> Sr No.  </th>
-                <th scope="col"> Id  </th>
-                <th scope="col"> Project Name  </th>
-                <th scope="col"> Project Type  </th>
-                <th scope="col"> Project Details  </th>
+                <th scope="col"> Sr No. </th>
+                <th scope="col"> Id </th>
+                <th scope="col"> Project Name </th>
+                <th scope="col"> Project Type </th>
+                <th scope="col"> Project Details </th>
               </tr>
             </thead>
             <tbody>
@@ -112,7 +112,8 @@
                 <td>{{e.Project_code }}</td>
                 <td>{{e.Project_Name}}</td>
                 <td>{{e.Project_Type}}</td>
-                <td><button class="btn btn-success" [routerLink]="['/home/viewprojects', e.Project_id]" title="View Projects Details.">Project
+                <td><button class="btn btn-success" [routerLink]="['/home/viewprojects', e.Project_id]"
+                    title="View Projects Details.">Project
                     Details</button></td>
               </tr>
               <div class="text-center">
@@ -135,26 +136,29 @@
           <table class="table table-bordered">
             <thead>
               <tr class="table-primary">
-                <th scope="col"> Sr No.  </th>
-                <th scope="col"> Task Name  </th>
-                <th scope="col"> Task Brief  </th>
-                <th scope="col"> Assign By </th>
+                <th scope="col"> Sr No. </th>
+                <th scope="col"> Project Name</th>
+                <th scope="col"> Task Name </th>
+                <th scope="col"> Task Brief </th>
                 <th scope="col"> Action </th>
               </tr>
             </thead>
             <tbody>
-              <tr *ngFor="let e of Alltasks , let i =index">
+              <tr *ngFor="let e of Alltasks | paginate:{itemsPerPage:4,currentPage:pro}, let i =index">
                 <td>{{i+1}}</td>
+                <td>{{e.Project_Name}}</td>
                 <td>{{e.TaskName }}</td>
                 <td>{{e.TaskBrief}}</td>
-                <td>{{e.AssignedBy}}</td>
-                <td><button class="btn btn-success" [routerLink]="['/home/taskdetails',e.Task_id]" title="View All Tasks.">Task Details</button></td>
+                <td><button class="btn btn-success" [routerLink]="['/home/taskdetails',e.Task_id]"
+                    title="View All Tasks.">Task Details</button></td>
               </tr>
-              <!-- <div class="text-center">
-                <pagination-controls (pageChange)=" pro = $event "></pagination-controls>
-              </div> -->
+
             </tbody>
+
           </table>
+          <div class="text-center">
+            <pagination-controls (pageChange)=" pro = $event "></pagination-controls>
+          </div>
         </div>
 
         <!-- <div class="empty-state">
@@ -168,7 +172,7 @@
       </div>
     </div>
 
-    <div class="col-xl-4">
+    <div class="col-xl-3">
       <div class="dashboard-card">
         <div class="card-heading">
           <div>
@@ -177,6 +181,7 @@
           </div>
         </div>
         <div class="quick-actions">
+
           <a routerLink="/home/project" *ngIf="isadmin">
             <i class="bi bi-list-ol"></i>
             <span>Manage Projects</span>
@@ -211,5 +216,4 @@
       </div>
     </div>
   </div>
-
 </div>

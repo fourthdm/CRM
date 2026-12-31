@@ -9,6 +9,8 @@ import { RestService } from 'src/app/services/rest.service';
 })
 export class DashboardComponent implements OnInit {
 
+  pro: any;
+
   isadmin: boolean = false;
   user: any;
 

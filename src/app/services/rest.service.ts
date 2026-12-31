@@ -181,6 +181,10 @@ export class RestService {
     return this._http.get(this.apiurl + '/TaskByid/' + Task_id, { headers: headers });
   }
 
+  TaskbyProjectCode(data:any){
+    return this._http.post(this.apiurl +'/TaskByProjectCode',data);
+  }
+
   Deleteemployee(emp_id: number, password: string, Deletion_Reason: string) {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
