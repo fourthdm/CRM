@@ -3,6 +3,8 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { RestService } from 'src/app/services/rest.service';
 import { StateService } from 'src/app/services/state.service';
 
+declare var bootstrap: any;
+
 @Component({
   selector: 'app-employee',
   templateUrl: './employee.component.html',
@@ -12,6 +14,10 @@ export class EmployeeComponent implements OnInit {
 
   isadmin: boolean = false;
 
+  employeedetails: any = null;
+  projectdetails: any[] = [];
+  Taskdetails: any[] = [];
+
   employees: any[] = [];
   employeeForm: FormGroup;
 
@@ -20,6 +26,7 @@ export class EmployeeComponent implements OnInit {
       emp_code: new FormControl('', [Validators.required]),
       emp_name: new FormControl('', [Validators.required]),
       emp_email: new FormControl('', [Validators.required]),
+      emp_phone: new FormControl('', [Validators.required]),
       designation: new FormControl('', [Validators.required]),
       address: new FormControl('', [Validators.required]),
       status: new FormControl('', [Validators.required]),
@@ -49,7 +56,87 @@ export class EmployeeComponent implements OnInit {
     })
   }
 
-  
+  // isLoadingEmployee = false;
+
+  viewEmployee(emp: any) {
+    this.rest.getemployeebyid(emp.emp_id).subscribe({
+      next: (res: any) => {
+        console.log('Employee Details:', res);
+
+        if (res.success && res.data && res.data.length > 0) {
+          this.employeedetails = res.data[0];
+
+          // Open modal after API response
+          const modalElement = document.getElementById('exampleModalempview');
+
+          if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+          }
+        } else {
+          alert('Employee details not found.');
+        }
+      },
+      error: (err: any) => {
+        console.error('Employee Details Error:', err);
+        alert('Unable to load employee details.');
+      }
+    });
+  }
+
+  viewProject(emp: any) {
+    this.rest.getprojectbyid(emp.emp_id).subscribe({
+      next: (res: any) => {
+        console.log('Employee Details:', res);
+
+        if (res.success && res.data && res.data.length > 0) {
+          this.projectdetails = res.data;
+
+          // Open modal after API response
+          const modalElement = document.getElementById('exampleModalprojectview');
+
+          if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+          }
+        } else {
+          alert('Project details not found.');
+        }
+      },
+      error: (err: any) => {
+        console.error('Projects Details Error:', err);
+        alert('Unable to load Assigned project details.');
+      }
+    });
+  }
+
+  viewTask(emp: any) {
+    this.rest.getAssigntasks(emp.emp_name).subscribe({
+      next: (res: any) => {
+        console.log('Employee Details:', res);
+
+        if (res.success && res.data && res.data.length > 0) {
+          this.Taskdetails = res.data;
+
+          // Open modal after API response
+          const modalElement = document.getElementById('exampleModalTaskview');
+
+          if (modalElement) {
+            const modal = new bootstrap.Modal(modalElement);
+            modal.show();
+          }
+        } else {
+          alert('Tasks details not found.');
+        }
+      },
+      error: (err: any) => {
+        console.error('Task Details Error:', err);
+        alert('Unable to load Assigned project details.');
+      }
+    });
+  }
+
+
   liked: boolean = false;
 
   Show() {

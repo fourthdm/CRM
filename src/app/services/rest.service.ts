@@ -110,12 +110,12 @@ export class RestService {
 
   // Admin Login
   AdminLogin(data: any) {
-    return this._http.post<LoginResponse>( `${this.apiurl}/Admin_login`,data);
+    return this._http.post<LoginResponse>(`${this.apiurl}/Admin_login`, data);
   }
 
   // Employee Login
   EmployeeLogin(data: any) {
-    return this._http.post<LoginResponse>( `${this.apiurl}/Emplogin`,data);
+    return this._http.post<LoginResponse>(`${this.apiurl}/Emplogin`, data);
   }
 
   // Save Login Details
@@ -181,14 +181,26 @@ export class RestService {
     return this._http.get(this.apiurl + '/TaskByid/' + Task_id, { headers: headers });
   }
 
-  TaskbyProjectCode(data:any){
-    return this._http.post(this.apiurl +'/TaskByProjectCode',data);
+  TaskbyProjectCode(data: any) {
+    return this._http.post(this.apiurl + '/TaskByProjectCode', data);
   }
 
   Deleteemployee(emp_id: number, password: string, Deletion_Reason: string) {
     this._state.CheckToken();
     const headers = new HttpHeaders({ 'x-access-token': this._state.token });
     return this._http.post(this.apiurl + "/Deleteemployee/" + emp_id, { password, Deletion_Reason }, { headers });
+  }
+
+  getemployeebyid(emp_id: any) {
+    return this._http.get(this.apiurl + '/Employeebyid/' + emp_id);
+  }
+
+  getprojectbyid(emp_id: any) {
+    return this._http.get(this.apiurl + '/GetprojectbyempId/' + emp_id);
+  }
+
+  getAssigntasks(AssignTo: any) {
+    return this._http.get(this.apiurl + '/Taskbyemployee/' + AssignTo)
   }
 
 }
