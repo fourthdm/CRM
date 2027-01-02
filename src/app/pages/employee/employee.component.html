@@ -84,13 +84,13 @@
 
                                 <div class="employee-footer">
                                     <!-- Button trigger modal -->
-                                    <button class="btn btn-success btn-sm" (click)="viewTask(emp)">
+                                    <button class="btn btn-success btn-sm" (click)="viewTask(emp)" title="View Tasks..">
                                        <i class="bi bi-journal-plus"></i> View Tasks
                                     </button>
-                                    <button class="btn btn-success btn-sm" (click)="viewProject(emp)">
+                                    <button class="btn btn-success btn-sm" (click)="viewProject(emp)" title="View Projects..">
                                      <i class="bi bi-card-checklist"></i> View Projects
                                     </button>
-                                    <button class="btn btn-primary btn-sm" (click)="viewEmployee(emp)">
+                                    <button class="btn btn-primary btn-sm" (click)="viewEmployee(emp)" title="View Details..">
                                         <i class="bi bi-eye"></i> View Details
                                     </button>
                                 </div>
@@ -144,8 +144,8 @@
                                                     </div>
 
                                                     <div class="col-md-6">
-                                                        <label>Designation</label>
-                                                        <p>{{ employeedetails.designation || 'N/A' }}</p>
+                                                        <label>Team Designation</label>
+                                                        <p>{{ employeedetails.Team_Designations || 'N/A' }}</p>
                                                     </div>
 
                                                     <div class="col-md-6">

@@ -1,157 +1,361 @@
 <div class="container-fluid">
-    <br><br>
-    <div class="text-end">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModal">
-            ADD New Team <i class="fa-solid fa-user-plus"></i>
+
+  <div class="container-fluid team-container">
+
+    <!-- TOP HEADER -->
+    <div class="board-header">
+
+      <div>
+        <h3>Team Management</h3>
+        <p>Manage your teams and team members</p>
+      </div>
+
+      <div class="d-flex gap-2 flex-wrap">
+
+        <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+
+          <i class="fa-solid fa-plus"></i> Add New Team
         </button>
-    </div>
-    <br><br>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead>
-                    <tr class="table-primary">
-                        <th scope="col"> <b>Sr.No. </b> </th>
-                        <th scope="col"> <b>Id </b> </th>
-                        <th scope="col"> <b>Team Name </b> </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let e of AllTeams , let i =index">
-                        <td>{{i+1}}</td>
-                        <td>{{e.team_id }}</td>
-                        <td>{{e.TeamName}}</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
 
-    <br><br>
-    <div class="text-end">
-        <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#exampleModalMember">
-            Create a Teams <i class="fa-solid fa-user-plus"></i>
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModalMember">
+
+          <i class="fa-solid fa-user-plus"></i> Add Member
         </button>
+
+      </div>
+
     </div>
 
-    <div class="col-md-6">
-        <label for="team_id"> <b>Select Team Name.</b> <br>
-            <select name="team_id" id="team_id" [(ngModel)]="team_id" class="form-select" placeholder="Select Team Name"
-                aria-label="Multiple select example">
-                <option *ngFor="let b of AllTeams" [value]="b.team_id">
-                    {{b.TeamName}}</option>
-            </select>
-        </label>
-        <button style="margin-left: 3%;" class="btn btn-success" (click)="findTeamMembers()">Search</button>
-        <button class="btn btn-secondary" (click)="getAllTeamMembers()" title="Reset a Data"><i
-                class="fa-solid fa-arrows-rotate"></i></button><br>
-    </div>
-    <br><br>
+    <!-- TEAM FILTER -->
+    <div class="team-filter">
 
-    <div class="card-body">
-        <div class="table-responsive">
-            <table class="table table-bordered">
-                <thead>
-                    <tr class="table-primary">
-                        <th scope="col"> <b>Sr.No. </b> </th>
-                        <th scope="col"> <b>Id </b> </th>
-                        <th scope="col"> <b>Team Name </b> </th>
-                        <th scope="col"> <b>Team Designation </b> </th>
-                        <th scope="col"> <b>Employee Name </b> </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let e of TeamMembersData , let i =index">
-                        <td>{{i+1}}</td>
-                        <td>{{e.team_id }}</td>
-                        <td>{{e.TeamName}}</td>
-                        <td>{{e.Team_Designation}}</td>
-                        <td>{{e.emp_name}}</td>
-                    </tr>
-                  
-                </tbody>
-            </table>
-        </div>
+      <div class="team-select">
+        <label>Select Project / Team</label>
+
+        <select class="form-select" [(ngModel)]="team_id" name="selectedTeam">
+
+          <option value="">Select Team</option>
+
+          <option *ngFor="let team of AllTeams" [ngValue]="team.team_id">
+
+            {{ team.TeamName }}
+
+          </option>
+
+        </select>
+      </div>
+
+      <button class="btn btn-primary" (click)="findTeamMembers()">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+        Search Team
+
+      </button>
+
+      <button class="btn btn-light" (click)="getAllTeamMembers()" title="Show all members">
+
+        <i class="fa-solid fa-arrows-rotate"></i>
+      </button>
+
     </div>
 
-    <!-- Modal For Add Admin -->
-    <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Add New Team </h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form [formGroup]="Teamform" (ngSubmit)="AddTeams()">
-                        <div class="col-md-12">
-                            <label for="TeamName">Team Name:</label>
-                            <input type="text" name="TeamName" class="form-control" id="TeamName"
-                                formControlName="TeamName" value="" placeholder="Enter Team name" required>
-                        </div>
-                        <br>
-                        <button type="submit" class="btn btn-success">Add Team</button>
-                    </form>
-                </div>
+    <!-- TEAM BOARD -->
+    <div class="board-wrapper">
+      <div class="designation-board">
+
+        <div class="designation-column" *ngFor="let group of designationGroups; let i = index"
+          [ngClass]="'column-' + (i % 5)">
+
+          <!-- Team Header -->
+          <div class="column-header">
+
+            <div class="d-flex align-items-center gap-2">
+
+              <span class="member-count">
+                {{ group.members.length }}
+              </span>
+
+              <h5>{{ group.TeamName }}</h5>
+
             </div>
+
+            <button class="btn btn-sm add-member-icon" (click)="team_id = group.team_id; prepareAddMember()"
+              data-bs-toggle="modal" data-bs-target="#exampleModalMember">
+
+              <i class="fa-solid fa-plus"></i>
+
+            </button>
+
+          </div>
+
+          <!-- All Team Members -->
+          <div class="member-list">
+
+            <div class="member-card" *ngFor="let member of group.members">
+
+              <div class="member-card-header">
+
+                <div class="member-avatar">
+                  {{ member.emp_name?.charAt(0) | uppercase }}
+                </div>
+
+                <div class="member-info">
+
+                  <h6>{{ member.emp_name }}</h6>
+
+                  <span>{{ member.Team_Designation }}</span>
+
+                </div>
+
+              </div>
+
+              <div class="member-details">
+
+                <div>
+                  <i class="fa-solid fa-id-badge"></i>
+                  {{ member.emp_code || member.emp_id }}
+                </div>
+
+                <div *ngIf="member.emp_email">
+                  <i class="fa-solid fa-envelope"></i>
+                  {{ member.emp_email }}
+                </div>
+
+              </div>
+
+              <div class="member-card-footer">
+
+                <span class="designation-label">
+                  {{ member.Team_Designation }}
+                </span>
+
+                <button class="btn btn-sm btn-outline-primary" (click)="viewMember(member)">
+
+                  <i class="fa-solid fa-eye"></i> View
+
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <button class="add-member-btn" (click)="team_id = group.team_id; prepareAddMember()" data-bs-toggle="modal"
+            data-bs-target="#exampleModalMember">
+
+            <i class="fa-solid fa-plus"></i>
+            Add Team Member
+
+          </button>
+
         </div>
+
+      </div>
     </div>
 
-    <!-- Modal For Create a Team Member -->
-    <div class="modal fade" id="exampleModalMember" tabindex="-1" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title fs-5" id="exampleModalLabel">Create Team </h1>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <div class="modal-body">
-                    <form [formGroup]="Teammemberform" (ngSubmit)="TeamMember()">
-                        <div class="col-md-12">
-                            <label for="team_id">Team Name:</label>
-                            <select class="form-select" formControlName="team_id" id="team_id">
-                                <option value="">Select Team</option>
-                                <option *ngFor="let team of AllTeams" [value]="team.team_id">
-                                    {{ team.TeamName }}
-                                </option>
-                            </select>
-                        </div>
-                        <br>
-                        <div class="col-md-12">
-                            <label for="emp_id">Employee Name:</label>
-                            <select class="form-select" formControlName="emp_id" id="emp_id">
-                                <option value="">Select Employee</option>
-                                <option *ngFor="let emp of employees" [value]="emp.emp_id">
-                                    {{ emp.emp_name }}
-                                </option>
-                            </select>
-                        </div>
-                        <br>
-                        <div class="col-md-12">
-                            <label for="designation">Employee Designation:</label>
-                            <select class="form-select" formControlName="designation" id="designation">
-                                <option value="">Select Team Designation </option>
-                                <option value="Manager">Manager</option>
-                                <option value="Sales Manager">Sales Manager</option>
-                                <option value="HR">HR</option>
-                                <option value="Team Leader">Team Leader</option>
-                                <option value="Full-Stack-Developer">Full-Stack-Developer</option>
-                                <option value="Developer">Developer</option>
-                                <option value="Designer">Designer</option>
-                                <option value="Tester">Tester</option>
-                                <option value="QC">QC</option>
-                                <option value="Coordinator">Coordinator</option>
-                                <option value="Engineer">Engineer</option>
-                            </select>
-                        </div>
-                        <br>
-                        <button type="submit" class="btn btn-success" [disabled]="Teammemberform.invalid">
-                            Add Team Member
-                        </button>
-                    </form>
-                </div>
-            </div>
+  </div>
+
+  <div class="modal fade" id="exampleModalMember" tabindex="-1" aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+      <div class="modal-content">
+
+        <div class="modal-header">
+
+          <h5 class="modal-title">
+            <i class="fa-solid fa-user-plus me-2"></i>
+            Add Employee to Team
+          </h5>
+
+          <button type="button" class="btn-close" data-bs-dismiss="modal">
+          </button>
+
         </div>
+
+        <div class="modal-body">
+
+          <form [formGroup]="Teammemberform" (ngSubmit)="TeamMember()">
+
+            <div class="row g-3">
+
+              <div class="col-md-12">
+
+                <label class="form-label">Select Team</label>
+
+                <select class="form-select" formControlName="team_id">
+
+                  <option value="">Select Team</option>
+
+                  <option *ngFor="let team of AllTeams" [value]="team.team_id">
+
+                    {{ team.TeamName }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div class="col-md-12">
+
+                <label class="form-label">Select Employee</label>
+
+                <select class="form-select" formControlName="emp_id">
+
+                  <option value="">Select Employee</option>
+
+                  <option *ngFor="let emp of employees" [value]="emp.emp_id">
+
+                    {{ emp.emp_name }} - {{ emp.designation }}
+
+                  </option>
+
+                </select>
+
+              </div>
+
+              <div class="col-md-12">
+
+                <label class="form-label">
+                  Team Designation
+                </label>
+
+                <select class="form-select" formControlName="designation">
+
+                  <option value="">Select Team Designation</option>
+
+                  <option value="Manager">Manager</option>
+                  <option value="Team Leader">Team Leader</option>
+                  <option value="Designer">Designer</option>
+                  <option value="Front-End Developer">Front-End Developer</option>
+                  <option value="Back-End Developer">Back-End Developer</option>
+                  <option value="Full-Stack Developer">Full-Stack Developer</option>
+                  <option value="Tester">Tester</option>
+                  <option value="QC">QC</option>
+                  <option value="Coordinator">Coordinator</option>
+                  <option value="Engineer">Engineer</option>
+
+                </select>
+
+              </div>
+
+            </div>
+
+            <div class="text-end mt-4">
+
+              <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">
+
+                Cancel
+
+              </button>
+
+              <button type="submit" class="btn btn-primary" [disabled]="Teammemberform.invalid">
+
+                <i class="fa-solid fa-user-plus"></i>
+                Add Member
+
+              </button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
     </div>
+
+  </div>
+
+</div>
+
+
+
+<div class="modal fade" id="exampleModalempview" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Employee Details
+        </h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" *ngIf="employeedetails">
+        <div class="text-center mb-4">
+          <div class="employee-avatar mx-auto mb-2">
+            {{ employeedetails.emp_name?.charAt(0) | uppercase }}
+          </div>
+
+          <h4>{{ employeedetails.emp_name }}</h4>
+          <p class="text-muted">{{ employeedetails.designation }}</p>
+        </div>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label>Employee ID</label>
+            <p>{{ employeedetails.emp_id || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Employee Code</label>
+            <p>{{ employeedetails.emp_code || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Employee Name</label>
+            <p>{{ employeedetails.emp_name || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Designation</label>
+            <p>{{ employeedetails.designation || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Team's</label>
+            <p>{{ employeedetails.TeamNames || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Team Designation</label>
+            <p>{{ employeedetails.Team_Designations || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Email</label>
+            <p>{{ employeedetails.emp_email || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Phone</label>
+            <p>{{ employeedetails.emp_phone || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Contact Number</label>
+            <p>{{ employeedetails.phone || employeedetails.emp_phone ||
+              'N/A' }}</p>
+          </div>
+
+          <div class="col-md-6">
+            <label>Status</label>
+            <p>{{ employeedetails.status || 'N/A' }}</p>
+          </div>
+
+          <div class="col-md-12">
+            <label>Address</label>
+            <p>{{ employeedetails.address || 'N/A' }}</p>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
 </div>

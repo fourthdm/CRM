@@ -2,3 +2,302 @@ label{
     font-size: 15px;
     font-weight: bold;
 }
+
+.employee-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: #e8f0ff;
+  color: #2875d0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.team-container {
+  background: #f4f7fb;
+  min-height: 100vh;
+  padding: 25px;
+}
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.board-header h3 {
+  font-size: 23px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  color: #252b3b;
+}
+
+.board-header p {
+  color: #8991a3;
+  margin: 0;
+}
+
+.team-filter {
+  background: #fff;
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.04);
+}
+
+.team-select {
+  width: 280px;
+}
+
+.team-select label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.board-wrapper {
+  overflow-x: auto;
+  padding-bottom: 15px;
+}
+
+.designation-board {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: max-content;
+}
+
+.designation-column {
+  width: 285px;
+  min-height: 420px;
+  padding: 12px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column-0 {
+  background: #eee8fc;
+}
+
+.column-1 {
+  background: #e4f2fc;
+}
+
+.column-2 {
+  background: #fff2dc;
+}
+
+.column-3 {
+  background: #fce8e8;
+}
+
+.column-4 {
+  background: #e5f5ed;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 4px;
+}
+
+.column-header h5 {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0;
+  color: #333;
+}
+
+.member-count {
+  background: #fff;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.add-member-icon {
+  border: none;
+  background: transparent;
+  color: #555;
+}
+
+.member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.member-card {
+  background: #fff;
+  padding: 13px;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(0,0,0,.05);
+  transition: .25s ease;
+}
+
+.member-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0,0,0,.09);
+}
+
+.member-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.member-avatar {
+  width: 39px;
+  height: 39px;
+  min-width: 39px;
+  border-radius: 50%;
+  background: #e5edff;
+  color: #3c69b5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.member-info h6 {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+
+.member-info span {
+  color: #888;
+  font-size: 11px;
+}
+
+.member-menu {
+  color: #999;
+  font-size: 13px;
+}
+
+.member-details {
+  border-top: 1px solid #eee;
+  margin-top: 13px;
+  padding-top: 10px;
+}
+
+.member-details div {
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.member-details i {
+  width: 18px;
+  color: #6884b4;
+}
+
+.member-card-footer {
+  border-top: 1px solid #eee;
+  margin-top: 12px;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.designation-label {
+  background: #f1f3f7;
+  color: #666;
+  font-size: 10px;
+  padding: 5px 8px;
+  border-radius: 5px;
+}
+
+.member-card-footer button {
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+.add-member-btn {
+  margin-top: 13px;
+  width: 100%;
+  border: 1px dashed #a7a7a7;
+  background: transparent;
+  padding: 9px;
+  border-radius: 7px;
+  color: #666;
+  font-size: 12px;
+}
+
+.add-member-btn:hover {
+  background: #fff;
+}
+
+.empty-members {
+  background: rgba(255,255,255,.6);
+  border-radius: 8px;
+  padding: 20px 10px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}
+
+.no-members {
+  width: 100%;
+  background: #fff;
+  padding: 50px;
+  text-align: center;
+  border-radius: 12px;
+  color: #888;
+}
+
+.no-members i {
+  font-size: 35px;
+  margin-bottom: 15px;
+}
+
+@media (max-width: 767px) {
+  .team-container {
+    padding: 12px;
+  }
+
+  .board-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .team-filter {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .team-select {
+    width: 100%;
+  }
+
+  .designation-column {
+    width: 270px;
+  }
+}
